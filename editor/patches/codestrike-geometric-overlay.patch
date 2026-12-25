@@ -1,22 +1,47 @@
+diff --git a/build.rs b/build.rs
+index 0b946d7..a0b4b99 100644
+--- a/build.rs
++++ b/build.rs
+@@ -1,11 +1,8 @@
+-fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    println!("cargo:rerun-if-changed=build.rs");
+-    println!("cargo:rerun-if-changed=extra/windows/lapce.ico");
++// Root helper formatting is checked separately from Lapce's 85-column style.
++#[path = "../../build_support/windows_icon.rs"]
++#[rustfmt::skip]
++mod windows_icon;
+ 
+-    if std::env::var("CARGO_CFG_TARGET_OS") == Ok("windows".into()) {
+-        winresource::WindowsResource::new()
+-            .set_icon("extra/windows/lapce.ico")
+-            .compile()?;
+-    }
+-    Ok(())
++fn main() {
++    windows_icon::embed("../../assets/branding/CodeStrike-geometric.ico", "lapce");
+ }
 diff --git a/lapce-app/src/about.rs b/lapce-app/src/about.rs
+index acf8624..bc539dc 100644
 --- a/lapce-app/src/about.rs
 +++ b/lapce-app/src/about.rs
-@@ -100,7 +100,10 @@
-     exclusive_popup(window_tab_data, about_data.visible, move || {
-         stack((
-             img(|| {
--                include_bytes!("../../../../assets/branding/CodeStrike.png").to_vec()
-+                include_bytes!(
-+                    "../../../../assets/branding/CodeStrike-geometric.png"
-+                )
-+                .to_vec()
-             })
-             .style(move |s| s.size(logo_size, logo_size)),
-             label(|| "CodeStrike".to_string()).style(move |s| {
+@@ -103,8 +103,10 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
+         let content = Stack::new()
+             .children((
+                 Img::new(|| {
+-                    include_bytes!("../../../../assets/branding/CodeStrike.png")
+-                        .to_vec()
++                    include_bytes!(
++                        "../../../../assets/branding/CodeStrike-geometric.png"
++                    )
++                    .to_vec()
+                 })
+                 .style(move |s| s.size(logo_size, logo_size)),
+                 Label::new(|| "CodeStrike".to_string()).style(move |s| {
 diff --git a/lapce-app/src/app.rs b/lapce-app/src/app.rs
+index 0497f36..12c86a6 100644
 --- a/lapce-app/src/app.rs
 +++ b/lapce-app/src/app.rs
-@@ -203,9 +203,17 @@
+@@ -292,9 +292,23 @@ pub(crate) fn start(
      }
  
      fn default_window_config(&self) -> WindowConfig {
@@ -25,39 +50,33 @@ diff --git a/lapce-app/src/app.rs b/lapce-app/src/app.rs
              .apply_default_theme(false)
 -            .title("CodeStrike")
 +            .title("CodeStrike");
-+        #[cfg(target_os = "windows")]
 +        {
-+            use floem::window::{Icon, IconExtWindows};
-+            if let Ok(icon) = Icon::from_resource(1, None) {
-+                return config.window_icon(icon);
++            use floem::window::{Icon, RgbaIcon};
++            if let Ok(rgba) = RgbaIcon::new(
++                include_bytes!(
++                    "../../../../assets/branding/CodeStrike-geometric-32.rgba"
++                )
++                .to_vec(),
++                32,
++                32,
++            ) {
++                return config.window_icon(Icon::from(rgba));
 +            }
 +        }
 +        config
      }
  
      pub fn new_window(&self, folder: Option<PathBuf>) {
-@@ -2063,7 +2071,10 @@
-     container(
-         stack((
-             img(|| {
--                include_bytes!("../../../../assets/branding/CodeStrike.png").to_vec()
-+                include_bytes!(
-+                    "../../../../assets/branding/CodeStrike-geometric.png"
-+                )
-+                .to_vec()
-             })
-             .style(|s| s.size(112.0, 112.0)),
-             label(|| "CodeStrike".to_string()).style(move |s| {
-diff --git a/build.rs b/build.rs
-new file mode 100644
---- /dev/null
-+++ b/build.rs
-@@ -0,0 +1,8 @@
-+// Root helper formatting is checked separately from Lapce's 85-column style.
-+#[path = "../../build_support/windows_icon.rs"]
-+#[rustfmt::skip]
-+mod windows_icon;
-+
-+fn main() {
-+    windows_icon::embed("../../assets/branding/CodeStrike-geometric.ico", "lapce");
-+}
+@@ -2613,8 +2627,10 @@ fn codestrike_start(window_tab_data: Rc<WindowTabData>) -> impl View {
+             Stack::new()
+                 .children((
+                     Img::new(|| {
+-                        include_bytes!("../../../../assets/branding/CodeStrike.png")
+-                            .to_vec()
++                        include_bytes!(
++                            "../../../../assets/branding/CodeStrike-geometric.png"
++                        )
++                        .to_vec()
+                     })
+                     .style(|s| s.size(96.0, 96.0)),
+                     Label::new(|| "CodeStrike".to_string()).style(move |s| {

@@ -64,7 +64,7 @@ The editor candidate has a bounded multi-file replacement flow: preview paths, p
 
 ### Windows source build
 
-The candidate has its own pinned Lapce submodule and patch. On Windows, start with a fresh checkout and enough disk space for a Rust GUI build:
+The candidate has its own pinned Lapce submodule (`lapce/lapce@17e106ff`, 25 December 2026, +559 commits ahead of `v0.4.6`, Floem 0.3, `rust-version = "1.98.0"`) and patch overlays. On Windows, install Rust `1.98.0+` (`rustup toolchain install 1.98.0`), start with a fresh LF checkout, and ensure enough disk space for a Rust GUI build:
 
 ```powershell
 git -c core.autocrlf=false clone --recurse-submodules https://github.com/Gerbzz/CodeStrike.git CodeStrike
@@ -142,6 +142,6 @@ The [candidate acceptance matrix](docs/migration/ACCEPTANCE.md) records the test
 
 ## Source and attribution
 
-The masthead uses the supplied website source-file-v2 icon; the [historical geometric runtime identity](assets/branding/CodeStrike-geometric.svg) and evidence remain unchanged. The PWDS artwork above is retained. [Historical brand provenance](assets/branding/provenance.json) documents the original tile, and [default-editor screenshot provenance](docs/SCREENSHOT_PROVENANCE.md) documents the earlier capture. The editor candidate is based on pinned [Lapce v0.4.6](https://github.com/lapce/lapce/releases/tag/v0.4.6) under Apache-2.0; its license and source history remain in the submodule. [`THIRD_PARTY.md`](THIRD_PARTY.md) records the dependencies and donor audit and retained support library.
+The masthead uses the supplied website source-file-v2 icon; the [historical geometric runtime identity](assets/branding/CodeStrike-geometric.svg) and evidence remain unchanged. The PWDS artwork above is retained. [Historical brand provenance](assets/branding/provenance.json) documents the original tile, and [default-editor screenshot provenance](docs/SCREENSHOT_PROVENANCE.md) documents the earlier capture. The editor foundation is pinned to [Lapce `17e106ff`](https://github.com/lapce/lapce/commit/17e106ff3681ba31a894ab22e6156f6003c494a5) (+559 commits ahead of [Lapce v0.4.6](https://github.com/lapce/lapce/releases/tag/v0.4.6)) under Apache-2.0; its license and source history remain in the submodule. [`ATTRIBUTION.md`](ATTRIBUTION.md) and [`THIRD_PARTY.md`](THIRD_PARTY.md) record the dependencies, donor audit, and first-party modifications.
 
 No first-party license grant is stated for this checkout. Binary distribution would need notices verified against its exact contents.

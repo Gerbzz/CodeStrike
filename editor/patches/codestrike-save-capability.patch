@@ -1,6 +1,8 @@
+diff --git a/lapce-proxy/src/plugin/psp.rs b/lapce-proxy/src/plugin/psp.rs
+index 4103026..7ce241e 100644
 --- a/lapce-proxy/src/plugin/psp.rs
 +++ b/lapce-proxy/src/plugin/psp.rs
-@@ -863,6 +863,20 @@
+@@ -877,6 +877,20 @@ pub fn method_registered(&mut self, method: &str) -> bool {
      }
  
      fn check_save_capability(&self, language_id: &str, path: &Path) -> (bool, bool) {
@@ -21,12 +23,10 @@
          if self.document_supported(Some(language_id), Some(path)) {
              let (should_send, include_text) = self
                  .server_capabilities
-@@ -883,18 +897,6 @@
-                 })
-                 .unwrap_or((false, false));
+@@ -899,18 +913,6 @@ fn check_save_capability(&self, language_id: &str, path: &Path) -> (bool, bool)
              return (should_send, include_text);
--        }
--
+         }
+ 
 -        if let Some(options) = self.server_registrations.save.as_ref() {
 -            for filter in options.filters.iter() {
 -                if (filter.language_id.is_none()
@@ -37,11 +37,13 @@
 -                    return (true, options.include_text);
 -                }
 -            }
-         }
- 
+-        }
+-
          (false, false)
-@@ -1448,3 +1450,129 @@
-         ) => &options.semantic_tokens_options.legend,
+     }
+ 
+@@ -1653,3 +1655,136 @@ fn a_request_queued_behind_the_shutdown_gets_no_answer() {
+         assert!(matches!(answer, Ok(None)), "{answer:?}");
      }
  }
 +
@@ -80,16 +82,19 @@
 +            serde_json::from_value(json!({"textDocumentSync":sync})).unwrap();
 +        host
 +    }
++
 +    fn register(host: &mut PluginHostHandler, include_text: bool, selector: Value) {
 +        host.register_capability(
 +            serde_json::from_value(json!({
-+                "id":"textDocument/didSave", "method":"textDocument/didSave",
++                "id":"textDocument/didSave",
++                "method":"textDocument/didSave",
 +                "registerOptions":{"documentSelector":selector,"includeText":include_text}
 +            }))
 +            .unwrap(),
 +        )
 +        .unwrap();
 +    }
++
 +    #[test]
 +    fn dynamic_save_works_when_supported_document_has_no_static_save() {
 +        let mut host = host(None);
@@ -103,6 +108,7 @@
 +            (true, false)
 +        );
 +    }
++
 +    #[test]
 +    fn dynamic_selector_mismatch_does_not_enable_save() {
 +        let mut host = host(None);
@@ -120,6 +126,7 @@
 +            (false, false)
 +        );
 +    }
++
 +    #[test]
 +    fn matching_dynamic_options_take_precedence_and_replacement_is_observed() {
 +        let mut host = host(Some(json!({"includeText":true})));
@@ -139,6 +146,7 @@
 +            (true, true)
 +        );
 +    }
++
 +    #[test]
 +    fn static_only_semantics_are_preserved() {
 +        for (save, expected) in [
@@ -160,6 +168,7 @@
 +            );
 +        }
 +    }
++
 +    #[test]
 +    fn dynamically_registered_other_documents_still_receive_save() {
 +        let mut host = host(None);

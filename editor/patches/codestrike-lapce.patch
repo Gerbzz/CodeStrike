@@ -1,310 +1,855 @@
-diff --git a/Cargo.lock b/Cargo.lock
-index d0a94912..11877d80 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -3126,0 +3127 @@ dependencies = [
-+ "tempfile",
+diff --git a/defaults/codestrike-dark-theme.toml b/defaults/codestrike-dark-theme.toml
+new file mode 100644
+index 0000000..bb0580a
+--- /dev/null
++++ b/defaults/codestrike-dark-theme.toml
+@@ -0,0 +1,208 @@
++#:schema ../extra/schemas/color-theme.json
++
++[color-theme]
++name = "CodeStrike Dark"
++
++[ui]
++font-family = ""
++font-size = 13
++header-height = 36
++status-height = 26
++tab-min-width = 104
++activity-width = 48
++scroll-width = 10
++drop-shadow-width = 0
++
++[color-theme.base]
++black = "#111318"
++blue = "#60A5FA"
++cyan = "#38BDF8"
++green = "#4ADE80"
++grey = "#2A303D"
++magenta = "#C084FC"
++orange = "#F97316"
++purple = "#C084FC"
++red = "#F87171"
++white = "#E5E7EB"
++yellow = "#FBBF24"
++
++primary-background = "$black"
++secondary-background = "#181B22"
++current-background = "#1F2430"
++text = "$white"
++dim-text = "#8B95A5"
++
++[color-theme.syntax]
++"comment" = "$dim-text"
++"constant" = "$yellow"
++"type" = "$yellow"
++"typeAlias" = "$yellow"
++"number" = "#FB923C"
++"enum" = "$yellow"
++"struct" = "$yellow"
++"structure" = "$yellow"
++"interface" = "$yellow"
++"attribute" = "$orange"
++"constructor" = "$yellow"
++"function" = "$blue"
++"method" = "$blue"
++"function.method" = "$blue"
++"keyword" = "$purple"
++"selfKeyword" = "$orange"
++"field" = "#93C5FD"
++"property" = "#93C5FD"
++"enumMember" = "$cyan"
++"enum-member" = "$cyan"
++"string" = "$green"
++"type.builtin" = "$cyan"
++"builtinType" = "$cyan"
++"escape" = "$orange"
++"string.escape" = "$orange"
++"embedded" = "$cyan"
++"punctuation.delimiter" = "$dim-text"
++"text.title" = "$orange"
++"text.uri" = "$cyan"
++"text.reference" = "$yellow"
++"variable" = "$white"
++"variable.other.member" = "#93C5FD"
++"tag" = "$orange"
++
++"markup.heading" = "$orange"
++"markup.bold" = "$yellow"
++"markup.italic" = "$cyan"
++"markup.list" = "$orange"
++"markup.link.url" = "$blue"
++"markup.link.label" = "$purple"
++"markup.link.text" = "$purple"
++
++"bracket.color.1" = "$orange"
++"bracket.color.2" = "$blue"
++"bracket.color.3" = "$purple"
++"bracket.unpaired" = "$red"
++
++[color-theme.ui]
++"lapce.error" = "$red"
++"lapce.warn" = "$yellow"
++"lapce.dropdown_shadow" = "#050608"
++"lapce.border" = "#262B36"
++"lapce.scroll_bar" = "#353C4DCC"
++
++"lapce.button.primary.background" = "#F97316"
++"lapce.button.primary.foreground" = "#111318"
++
++"lapce.tab.active.background" = "$primary-background"
++"lapce.tab.active.foreground" = "$text"
++"lapce.tab.active.underline" = "#F97316"
++
++"lapce.tab.inactive.background" = "$secondary-background"
++"lapce.tab.inactive.foreground" = "#9CA3AF"
++"lapce.tab.inactive.underline" = "#00000000"
++
++"lapce.tab.separator" = "#262B36"
++
++"lapce.icon.active" = "$text"
++"lapce.icon.inactive" = "$dim-text"
++
++"lapce.remote.icon" = "#111318"
++"lapce.remote.local" = "#F97316"
++"lapce.remote.connected" = "#4ADE80"
++"lapce.remote.connecting" = "#FBBF24"
++"lapce.remote.disconnected" = "#F87171"
++
++"lapce.plugin.name" = "#F3F4F6"
++"lapce.plugin.description" = "$text"
++"lapce.plugin.author" = "#9CA3AF"
++
++"editor.background" = "$primary-background"
++"editor.foreground" = "$text"
++"editor.dim" = "$dim-text"
++"editor.focus" = "#F97316"
++"editor.caret" = "#F97316"
++"editor.selection" = "#2A3242"
++"editor.current_line" = "#181C24"
++"editor.debug_break_line" = "#F973162E"
++"editor.link" = "$blue"
++"editor.visible_whitespace" = "#2A303D"
++"editor.indent_guide" = "#232834"
++"editor.drag_drop_background" = "#F9731633"
++"editor.drag_drop_tab_background" = "#0B0D1266"
++"editor.sticky_header_background" = "#14171E"
++
++"inlay_hint.foreground" = "#9CA3AF"
++"inlay_hint.background" = "#1F2430CC"
++
++"error_lens.error.foreground" = "$red"
++"error_lens.error.background" = "#F871711F"
++"error_lens.warning.foreground" = "$yellow"
++"error_lens.warning.background" = "#FBBF241F"
++"error_lens.other.foreground" = "$dim-text"
++"error_lens.other.background" = "#8B95A51F"
++
++"completion_lens.foreground" = "$dim-text"
++
++"source_control.added" = "#4ADE80CC"
++"source_control.removed" = "#F87171CC"
++"source_control.modified" = "#F97316CC"
++
++"tooltip.background" = "#181B22"
++"tooltip.foreground" = "$text"
++
++"palette.background" = "$secondary-background"
++"palette.foreground" = "$text"
++"palette.current.background" = "$current-background"
++"palette.current.foreground" = "$text"
++
++"completion.background" = "$secondary-background"
++"completion.current" = "$current-background"
++
++"hover.background" = "$secondary-background"
++
++"activity.background" = "$secondary-background"
++"activity.current" = "$primary-background"
++
++"debug.breakpoint" = "$red"
++"debug.breakpoint.hover" = "#F8717166"
++
++"panel.background" = "$secondary-background"
++"panel.foreground" = "$text"
++"panel.foreground.dim" = "$dim-text"
++"panel.current.background" = "$current-background"
++"panel.current.foreground" = "$text"
++"panel.current.foreground.dim" = "$dim-text"
++"panel.hovered.background" = "#252B38"
++"panel.hovered.active.background" = "#2E3646"
++"panel.hovered.foreground" = "$text"
++"panel.hovered.foreground.dim" = "$dim-text"
++
++"status.background" = "$secondary-background"
++"status.foreground" = "$text"
++"status.modal.normal.background" = "$orange"
++"status.modal.normal.foreground" = "$black"
++"status.modal.insert.background" = "$blue"
++"status.modal.insert.foreground" = "$black"
++"status.modal.visual.background" = "$yellow"
++"status.modal.visual.foreground" = "$black"
++"status.modal.terminal.background" = "$purple"
++"status.modal.terminal.foreground" = "$black"
++
++"markdown.blockquote" = "#9CA3AF"
++
++"terminal.cursor" = "$orange"
++"terminal.foreground" = "$text"
++"terminal.background" = "$primary-background"
++"terminal.white" = "$white"
++"terminal.black" = "$black"
++"terminal.red" = "$red"
++"terminal.blue" = "$blue"
++"terminal.green" = "$green"
++"terminal.yellow" = "$yellow"
++"terminal.cyan" = "$cyan"
++"terminal.magenta" = "$magenta"
++"terminal.bright_white" = "#F9FAFB"
++"terminal.bright_red" = "$red"
++"terminal.bright_blue" = "$blue"
++"terminal.bright_green" = "$green"
++"terminal.bright_yellow" = "$yellow"
++"terminal.bright_cyan" = "$cyan"
++"terminal.bright_magenta" = "$magenta"
++"terminal.bright_black" = "#4B5563"
+diff --git a/defaults/settings.toml b/defaults/settings.toml
+index caa15ac..9a3e316 100644
+--- a/defaults/settings.toml
++++ b/defaults/settings.toml
+@@ -2,7 +2,7 @@
+ 
+ [core]
+ modal = false
+-color-theme = "Lapce Dark"
++color-theme = "CodeStrike Dark"
+ icon-theme = "Lapce Codicons"
+ custom-titlebar = true
+ file-explorer-double-click = false
 diff --git a/lapce-app/Cargo.toml b/lapce-app/Cargo.toml
-index c0f780dd..6f6325ba 100644
+index 909f53d..f9c959c 100644
 --- a/lapce-app/Cargo.toml
 +++ b/lapce-app/Cargo.toml
-@@ -75 +75 @@ features  = ["Win32_Foundation", "Win32_System_Threading", "Win32_UI_WindowsAndM
+@@ -77,7 +77,7 @@ workspace = true
+ features  = ["Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"]
+ 
+ [features]
 -default        = ["updater", "vendored-fonts"]
 +default        = ["vendored-fonts"]
-@@ -78,0 +79,2 @@ vendored-fonts = []
+ portable       = ["lapce-core/portable"]
+ # floem's MCP automation server, started by `--automation`.
+ automation     = ["dep:floem_mcp"]
+@@ -85,6 +85,8 @@ updater        = []
+ # Builds Lapce's app headless, for its integration tests.
+ test-support   = []
+ vendored-fonts = []
 +codestrike-online-grammars = []
 +codestrike-online-catalog = []
+ 
+ [dev-dependencies]
+ criterion = "0.5"
 diff --git a/lapce-app/src/about.rs b/lapce-app/src/about.rs
-index 75f92819..169e7034 100644
+index c2aee71..acf8624 100644
 --- a/lapce-app/src/about.rs
 +++ b/lapce-app/src/about.rs
-@@ -9 +9 @@
--    views::{Decorators, container, label, stack, svg},
-+    views::{Decorators, container, img, label, stack},
-@@ -24,4 +24,2 @@ impl AboutUri {
+@@ -7,7 +7,7 @@
+     reactive::{RwSignal, Scope, SignalGet, SignalUpdate},
+     style::{CursorStyle, Display, Position},
+     ui_events::keyboard::Modifiers,
+-    views::{Decorators, Label, Stack, Svg},
++    views::{Decorators, Img, Label, Stack},
+ };
+ use lapce_core::{command::FocusCommand, meta::VERSION, mode::Mode};
+ 
+@@ -23,10 +23,8 @@
+ struct AboutUri {}
+ 
+ impl AboutUri {
 -    const LAPCE: &'static str = "https://lapce.dev";
 -    const GITHUB: &'static str = "https://github.com/lapce/lapce";
 -    const MATRIX: &'static str = "https://matrix.to/#/#lapce-editor:matrix.org";
 -    const DISCORD: &'static str = "https://discord.gg/n8tGJ6Rn6D";
 +    const CODESTRIKE: &'static str = "https://github.com/Gerbzz/CodeStrike";
 +    const LAPCE: &'static str = "https://github.com/lapce/lapce";
-@@ -104,5 +102,5 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
--            svg(move || (config.get()).logo_svg()).style(move |s| {
--                s.size(logo_size, logo_size)
--                    .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
--            }),
--            label(|| "Lapce".to_string()).style(move |s| {
-+            img(|| {
-+                include_bytes!("../../../../assets/branding/CodeStrike.png").to_vec()
-+            })
-+            .style(move |s| s.size(logo_size, logo_size)),
-+            label(|| "CodeStrike".to_string()).style(move |s| {
-@@ -113,4 +111,5 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
--            label(|| format!("Version: {}", VERSION)).style(move |s| {
--                s.margin_top(10.0)
--                    .color(config.get().color(LapceColor::EDITOR_DIM))
--            }),
-+            label(|| format!("CodeStrike preview • Lapce {} foundation", VERSION))
+     const CODICONS: &'static str = "https://github.com/microsoft/vscode-codicons";
+ }
+ 
+@@ -104,46 +102,34 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
+     exclusive_popup(window_tab_data, about_data.visible, move || {
+         let content = Stack::new()
+             .children((
+-                Svg::new(move || (config.get()).logo_svg()).style(move |s| {
+-                    s.size(logo_size, logo_size)
+-                        .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
+-                }),
+-                Label::new(|| "Lapce".to_string()).style(move |s| {
++                Img::new(|| {
++                    include_bytes!("../../../../assets/branding/CodeStrike.png")
++                        .to_vec()
++                })
++                .style(move |s| s.size(logo_size, logo_size)),
++                Label::new(|| "CodeStrike".to_string()).style(move |s| {
+                     s.font_bold()
+                         .margin_top(10.0)
+                         .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
+                 }),
+-                Label::new(|| format!("Version: {}", VERSION)).style(move |s| {
++                Label::new(|| {
++                    format!("CodeStrike preview • Lapce {} foundation", VERSION)
++                })
 +                .style(move |s| {
-+                    s.margin_top(10.0)
-+                        .color(config.get().color(LapceColor::EDITOR_DIM))
-+                }),
-@@ -118,2 +117,2 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
--                || "Website".to_string(),
--                || AboutUri::LAPCE.to_string(),
-+                || "CodeStrike source".to_string(),
-+                || AboutUri::CODESTRIKE.to_string(),
-@@ -125,16 +124,2 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
--                || "GitHub".to_string(),
--                || AboutUri::GITHUB.to_string(),
--                move || config.get().color(LapceColor::EDITOR_LINK),
--                internal_command,
--            )
--            .style(|s| s.margin_top(10.0)),
--            web_link(
--                || "Discord".to_string(),
--                || AboutUri::DISCORD.to_string(),
--                move || config.get().color(LapceColor::EDITOR_LINK),
--                internal_command,
--            )
--            .style(|s| s.margin_top(10.0)),
--            web_link(
--                || "Matrix".to_string(),
--                || AboutUri::MATRIX.to_string(),
-+                || "Editor foundation: Lapce (Apache-2.0)".to_string(),
-+                || AboutUri::LAPCE.to_string(),
+                     s.margin_top(10.0)
+                         .color(config.get().color(LapceColor::EDITOR_DIM))
+                 }),
+                 web_link(
+-                    || "Website".to_string(),
+-                    || AboutUri::LAPCE.to_string(),
++                    || "CodeStrike source".to_string(),
++                    || AboutUri::CODESTRIKE.to_string(),
+                     move || config.get().color(LapceColor::EDITOR_LINK),
+                     internal_command,
+                 )
+                 .style(move |s| navigable(s, &config.get()))
+                 .style(|s| s.margin_top(20.0)),
+                 web_link(
+-                    || "GitHub".to_string(),
+-                    || AboutUri::GITHUB.to_string(),
+-                    move || config.get().color(LapceColor::EDITOR_LINK),
+-                    internal_command,
+-                )
+-                .style(move |s| navigable(s, &config.get()))
+-                .style(|s| s.margin_top(10.0)),
+-                web_link(
+-                    || "Discord".to_string(),
+-                    || AboutUri::DISCORD.to_string(),
+-                    move || config.get().color(LapceColor::EDITOR_LINK),
+-                    internal_command,
+-                )
+-                .style(move |s| navigable(s, &config.get()))
+-                .style(|s| s.margin_top(10.0)),
+-                web_link(
+-                    || "Matrix".to_string(),
+-                    || AboutUri::MATRIX.to_string(),
++                    || "Editor foundation: Lapce (Apache-2.0)".to_string(),
++                    || AboutUri::LAPCE.to_string(),
+                     move || config.get().color(LapceColor::EDITOR_LINK),
+                     internal_command,
+                 )
+@@ -169,7 +155,7 @@ pub fn about_popup(window_tab_data: Rc<WindowTabData>) -> impl View {
+             focus_targets,
+             FocusTarget::About,
+             Role::Dialog,
+-            || "About Lapce".to_string(),
++            || "About CodeStrike".to_string(),
+         )
+     })
+     .debug_name("About Popup")
 diff --git a/lapce-app/src/app.rs b/lapce-app/src/app.rs
-index d3cbc526..38584b6b 100644
+index b975a09..735fc4c 100644
 --- a/lapce-app/src/app.rs
 +++ b/lapce-app/src/app.rs
-@@ -47 +47 @@
--        empty, label, rich_text,
-+        empty, img, label, rich_text,
-@@ -118 +118 @@
+@@ -46,7 +46,7 @@
+     text::{FontStyle, FontWeight, TextBoxEdge},
+     unit::{LengthAuto, UnitExt},
+     views::{
+-        Clip, Decorators, DragResizeWindowArea, DragWindowArea, Empty, Label,
++        Clip, Decorators, DragResizeWindowArea, DragWindowArea, Empty, Img, Label,
+         RichText, Stack, Svg, Tab, Tooltip, VirtualStack, VirtualVector,
+         editor::{core::register::Clipboard, text::SystemClipboard},
+         scroll::{PropagatePointerWheel, Scroll, VerticalScrollAsHorizontal},
+@@ -88,7 +88,7 @@
+         view::editor_container_view,
+     },
+     editor_tab::{EditorTabChild, EditorTabData},
+-    focus_target::{FocusTarget, focus_target_view, popup_focus_scope},
++    focus_target::{FocusTarget, focus_target_view, navigable, popup_focus_scope},
+     focus_text::focus_text,
+     id::{EditorTabId, SplitId, WindowTabId},
+     keyed_stack::keyed_stack,
+@@ -122,11 +122,11 @@
+ pub(crate) mod logging;
+ 
+ #[derive(Parser)]
 -#[clap(name = "Lapce")]
 +#[clap(name = "CodeStrike")]
-@@ -122 +122 @@ struct Cli {
+ #[clap(version=meta::VERSION)]
+ #[derive(Debug)]
+ struct Cli {
 -    /// Launch new window even if Lapce is already running
 +    /// Launch a new window even if CodeStrike is already running
-@@ -208 +208 @@ fn default_window_config(&self) -> WindowConfig {
+     #[clap(short, long, action)]
+     new: bool,
+     /// Don't return instantly when opened in a terminal
+@@ -292,7 +292,7 @@ pub(crate) fn start(
+     fn default_window_config(&self) -> WindowConfig {
+         WindowConfig::default()
+             .apply_default_theme(false)
 -            .title("Lapce")
 +            .title("CodeStrike")
-@@ -2056,0 +2057,82 @@ fn main_split(window_tab_data: Rc<WindowTabData>) -> impl View {
+     }
+ 
+     pub fn new_window(&self, folder: Option<PathBuf>) {
+@@ -2573,6 +2573,183 @@ fn tooltip_tip<V: View + 'static>(
+     })
+ }
+ 
++fn codestrike_start_shortcut(
++    key_hint: &'static str,
++    action_label: &'static str,
++    config: ReadSignal<Arc<LapceConfig>>,
++) -> impl View {
++    Stack::new()
++        .children((
++            Label::new(key_hint.to_string()).style(move |s| {
++                let config = config.get();
++                s.padding_vert(3.0)
++                    .padding_horiz(7.0)
++                    .border(1.0)
++                    .border_radius(4.0)
++                    .border_color(config.color(LapceColor::LAPCE_BORDER))
++                    .background(config.color(LapceColor::PANEL_BACKGROUND))
++                    .color(config.color(LapceColor::EDITOR_FOREGROUND))
++                    .font_size(11.0)
++            }),
++            Label::new(action_label.to_string()).style(move |s| {
++                s.margin_left(8.0)
++                    .color(config.get().color(LapceColor::EDITOR_DIM))
++                    .font_size(12.0)
++            }),
++        ))
++        .style(|s| s.items_center())
++}
++
 +fn codestrike_start(window_tab_data: Rc<WindowTabData>) -> impl View {
 +    let config = window_tab_data.common.config;
 +    let workbench_command = window_tab_data.common.workbench_command;
 +    let editor_tabs = window_tab_data.main_split.editor_tabs;
 +    let no_workspace = window_tab_data.workspace.path.is_none();
 +
-+    container(
-+        stack((
-+            img(|| {
-+                include_bytes!("../../../../assets/branding/CodeStrike.png").to_vec()
-+            })
-+            .style(|s| s.size(112.0, 112.0)),
-+            label(|| "CodeStrike".to_string()).style(move |s| {
-+                s.font_size(28.0)
-+                    .font_bold()
-+                    .margin_top(20.0)
-+                    .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
-+            }),
-+            label(|| "Open a project or file to start editing".to_string()).style(
-+                move |s| {
-+                    s.margin_top(12.0)
-+                        .color(config.get().color(LapceColor::EDITOR_DIM))
-+                },
-+            ),
-+            stack((
-+                label(|| "Open folder".to_string())
-+                    .on_click_stop(move |_| {
-+                        workbench_command.send(LapceWorkbenchCommand::OpenFolder);
++    Stack::new()
++        .children(
++            Stack::new()
++                .children((
++                    Img::new(|| {
++                        include_bytes!("../../../../assets/branding/CodeStrike.png")
++                            .to_vec()
++                    })
++                    .style(|s| s.size(96.0, 96.0)),
++                    Label::new(|| "CodeStrike".to_string()).style(move |s| {
++                        s.font_size(28.0)
++                            .font_bold()
++                            .margin_top(18.0)
++                            .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
++                    }),
++                    Label::new(|| {
++                        "Local source editor for guarded saves, bounded workspace replace, and Rust workflows"
++                            .to_string()
 +                    })
 +                    .style(move |s| {
-+                        let config = config.get();
-+                        s.padding_vert(10.0)
-+                            .padding_horiz(18.0)
-+                            .border_radius(6.0)
-+                            .background(
-+                                config.color(
-+                                    LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
-+                                ),
-+                            )
-+                            .color(
-+                                config.color(
-+                                    LapceColor::LAPCE_BUTTON_PRIMARY_FOREGROUND,
-+                                ),
-+                            )
-+                            .cursor(CursorStyle::Pointer)
++                        s.margin_top(8.0)
++                            .color(config.get().color(LapceColor::EDITOR_DIM))
 +                    }),
-+                label(|| "Open file".to_string())
-+                    .on_click_stop(move |_| {
-+                        workbench_command.send(LapceWorkbenchCommand::OpenFile);
-+                    })
-+                    .style(move |s| {
-+                        let config = config.get();
-+                        s.padding_vert(10.0)
-+                            .padding_horiz(18.0)
-+                            .margin_left(10.0)
-+                            .border(1.0)
-+                            .border_radius(6.0)
-+                            .border_color(config.color(LapceColor::LAPCE_BORDER))
-+                            .cursor(CursorStyle::Pointer)
-+                    }),
-+            ))
-+            .style(|s| s.margin_top(28.0)),
-+        ))
-+        .style(|s| s.flex_col().items_center()),
-+    )
-+    .style(move |s| {
-+        let config = config.get();
-+        let is_empty = editor_tabs.with(|tabs| {
-+            tabs.values()
-+                .all(|tab| tab.with(|tab| tab.children.is_empty()))
-+        });
-+        s.position(Position::Absolute)
-+            .size_full()
-+            .flex_col()
-+            .items_center()
-+            .justify_center()
-+            .background(config.color(LapceColor::EDITOR_BACKGROUND))
-+            .apply_if(!no_workspace || !is_empty, |s| s.display(Display::None))
-+    })
-+    .debug_name("CodeStrike Start")
++                    Stack::new()
++                        .children((
++                            Label::new(|| "Open folder".to_string())
++                                .on_event_stop(listener::Click, move |_, _| {
++                                    workbench_command
++                                        .send(LapceWorkbenchCommand::OpenFolder);
++                                })
++                                .style(move |s| navigable(s, &config.get()))
++                                .style(move |s| {
++                                    let config = config.get();
++                                    s.padding_vert(10.0)
++                                        .padding_horiz(20.0)
++                                        .border_radius(6.0)
++                                        .font_bold()
++                                        .background(config.color(
++                                            LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
++                                        ))
++                                        .color(config.color(
++                                            LapceColor::LAPCE_BUTTON_PRIMARY_FOREGROUND,
++                                        ))
++                                        .hover(|s| {
++                                            s.cursor(CursorStyle::Pointer).background(
++                                                config
++                                                    .color(
++                                                        LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
++                                                    )
++                                                    .multiply_alpha(0.88),
++                                            )
++                                        })
++                                }),
++                            Label::new(|| "Open file".to_string())
++                                .on_event_stop(listener::Click, move |_, _| {
++                                    workbench_command
++                                        .send(LapceWorkbenchCommand::OpenFile);
++                                })
++                                .style(move |s| navigable(s, &config.get()))
++                                .style(move |s| {
++                                    let config = config.get();
++                                    s.padding_vert(10.0)
++                                        .padding_horiz(18.0)
++                                        .margin_left(10.0)
++                                        .border(1.0)
++                                        .border_radius(6.0)
++                                        .border_color(
++                                            config.color(LapceColor::LAPCE_BORDER),
++                                        )
++                                        .background(
++                                            config.color(LapceColor::PANEL_BACKGROUND),
++                                        )
++                                        .hover(|s| {
++                                            s.cursor(CursorStyle::Pointer).background(
++                                                config.color(
++                                                    LapceColor::PANEL_HOVERED_BACKGROUND,
++                                                ),
++                                            )
++                                        })
++                                }),
++                            Label::new(|| "Command palette".to_string())
++                                .on_event_stop(listener::Click, move |_, _| {
++                                    workbench_command
++                                        .send(LapceWorkbenchCommand::PaletteCommand);
++                                })
++                                .style(move |s| navigable(s, &config.get()))
++                                .style(move |s| {
++                                    let config = config.get();
++                                    s.padding_vert(10.0)
++                                        .padding_horiz(18.0)
++                                        .margin_left(10.0)
++                                        .border(1.0)
++                                        .border_radius(6.0)
++                                        .border_color(
++                                            config.color(LapceColor::LAPCE_BORDER),
++                                        )
++                                        .background(
++                                            config.color(LapceColor::PANEL_BACKGROUND),
++                                        )
++                                        .hover(|s| {
++                                            s.cursor(CursorStyle::Pointer).background(
++                                                config.color(
++                                                    LapceColor::PANEL_HOVERED_BACKGROUND,
++                                                ),
++                                            )
++                                        })
++                                }),
++                        ))
++                        .style(|s| s.margin_top(26.0)),
++                    Stack::new()
++                        .children((
++                            codestrike_start_shortcut(
++                                "Ctrl+Shift+P",
++                                "Commands",
++                                config,
++                            ),
++                            codestrike_start_shortcut("Ctrl+P", "Go to file", config),
++                            codestrike_start_shortcut(
++                                "Ctrl+Shift+F",
++                                "Workspace search & replace",
++                                config,
++                            ),
++                        ))
++                        .style(|s| s.margin_top(28.0).gap(18.0).items_center()),
++                ))
++                .style(|s| s.flex_col().items_center()),
++        )
++        .style(move |s| {
++            let config = config.get();
++            let is_empty = editor_tabs.with(|tabs| {
++                tabs.values()
++                    .all(|tab| tab.with(|tab| tab.children.is_empty()))
++            });
++            s.position(Position::Absolute)
++                .size_full()
++                .flex_col()
++                .items_center()
++                .justify_center()
++                .background(config.color(LapceColor::EDITOR_BACKGROUND))
++                .apply_if(!no_workspace || !is_empty, |s| s.display(Display::None))
++        })
++        .debug_name("CodeStrike Start")
 +}
 +
-@@ -2190 +2272,5 @@ fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
--                main_split(window_tab_data.clone()),
-+                stack((
-+                    main_split(window_tab_data.clone()),
-+                    codestrike_start(window_tab_data.clone()),
-+                ))
-+                .style(|s| s.width_full().flex_grow(1.0).flex_basis(0.0)),
-@@ -3677,2 +3763,2 @@ fn window(window_data: WindowData) -> impl View {
+ fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
+     let workbench_size = window_tab_data.common.workbench_size;
+     let main_split_width = window_tab_data.main_split.width;
+@@ -2586,7 +2763,14 @@ fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
+                 let window_tab_data = window_tab_data.clone();
+                 Stack::new()
+                     .children((
+-                        main_split(window_tab_data.clone()),
++                        Stack::new()
++                            .children((
++                                main_split(window_tab_data.clone()),
++                                codestrike_start(window_tab_data.clone()),
++                            ))
++                            .style(|s| {
++                                s.width_full().flex_grow(1.0f32).flex_basis(0.0)
++                            }),
+                         panel_container_view(
+                             window_tab_data,
+                             PanelContainerPosition::Bottom,
+@@ -4326,8 +4510,8 @@ fn window(window_data: WindowData) -> impl View {
+             .or_else(|| window_tabs.last())
+             .and_then(|(_, window_tab)| window_tab.workspace.display());
+         match workspace {
 -            Some(workspace) => format!("{workspace} - Lapce"),
 -            None => "Lapce".to_string(),
 +            Some(workspace) => format!("{workspace} - CodeStrike"),
 +            None => "CodeStrike".to_string(),
-@@ -3706 +3792 @@ fn window(window_data: WindowData) -> impl View {
--            Menu::new("Lapce")
-+            Menu::new("CodeStrike")
-@@ -3721 +3807 @@ pub fn launch() {
+         }
+     })
+     .on_event_stop(listener::ImeEnabled, move |_, _| {
+@@ -4439,7 +4623,7 @@ pub fn launch() {
+     let (wait, new) = (cli.wait, cli.new);
+ 
+     let (reload_handle, _guard) = logging::logging();
 -    trace!(TraceLevel::INFO, "Starting up Lapce..");
 +    trace!(TraceLevel::INFO, "Starting up CodeStrike editor preview..");
-@@ -3792 +3878 @@ pub fn launch() {
+ 
+     register_vendored_fonts();
+ 
+@@ -4491,7 +4675,7 @@ pub fn launch() {
+             .env("LAPCE_LOG", "lapce_app::app=error,off")
+             .spawn()
+         {
 -            eprintln!("Failed to launch lapce: {why}");
 +            eprintln!("Failed to launch CodeStrike: {why}");
-@@ -3894,0 +3981 @@ pub fn launch() {
+             std::process::exit(1);
+         };
+         return;
+@@ -4564,7 +4748,7 @@ pub fn launch() {
+     #[cfg(feature = "automation")]
+     let _automation = cli.automation.then(start_automation);
+ 
+-    let config = floem::AppConfig::default().app_id("dev.lapce.lapce");
++    let config = floem::AppConfig::default().app_id("com.pwds.codestrike");
+     #[cfg(feature = "automation")]
+     let config = config.activate(!cli.automation);
+     let (app_data, app) = AppData::start(
+@@ -4587,6 +4771,7 @@ pub fn launch() {
+         });
+     }
+ 
 +    #[cfg(feature = "codestrike-online-grammars")]
-@@ -4169 +4256 @@ pub fn window_menu(
--    Menu::new("Lapce")
-+    Menu::new("CodeStrike")
-@@ -4171,2 +4258,2 @@ pub fn window_menu(
--            let mut menu = Menu::new("Lapce")
--                .entry(MenuItem::new("About Lapce").action(move || {
-+            let mut menu = Menu::new("CodeStrike")
-+                .entry(MenuItem::new("About CodeStrike").action(move || {
+     {
+         let cx = Scope::new();
+         let app_data = app_data.clone();
+@@ -4840,9 +5025,9 @@ pub fn window_menu(
+     workbench_command: Listener<LapceWorkbenchCommand>,
+ ) -> Menu {
+     Menu::new()
+-        .submenu("Lapce", |s| {
++        .submenu("CodeStrike", |s| {
+             let mut menu = s
+-                .item("About Lapce", |i| {
++                .item("About CodeStrike", |i| {
+                     i.action(move || {
+                         workbench_command.send(LapceWorkbenchCommand::ShowAbout)
+                     })
+@@ -4863,7 +5048,7 @@ pub fn window_menu(
+                     })
+                 })
+                 .separator()
+-                .item("Quit Lapce", |i| {
++                .item("Quit CodeStrike", |i| {
+                     i.action(move || {
+                         workbench_command.send(LapceWorkbenchCommand::Quit);
+                     })
+@@ -4871,7 +5056,7 @@ pub fn window_menu(
+             if cfg!(target_os = "macos") {
+                 menu = menu
+                     .separator()
+-                    .item("Hide Lapce", |i| i)
++                    .item("Hide CodeStrike", |i| i)
+                     .item("Hide Others", |i| i)
+                     .item("Show All", |i| i)
+             }
 diff --git a/lapce-app/src/command.rs b/lapce-app/src/command.rs
-index c0cc3b81..26eae589 100644
+index e842add..7cdc17b 100644
 --- a/lapce-app/src/command.rs
 +++ b/lapce-app/src/command.rs
-@@ -551 +551 @@ pub enum LapceWorkbenchCommand {
+@@ -556,7 +556,7 @@ pub enum LapceWorkbenchCommand {
+     RestartToUpdate,
+ 
+     #[strum(serialize = "show_about")]
 -    #[strum(message = "About Lapce")]
 +    #[strum(message = "About CodeStrike")]
+     ShowAbout,
+ 
+     #[strum(message = "Save All Files")]
 diff --git a/lapce-app/src/config.rs b/lapce-app/src/config.rs
-index 10705772..b966ed80 100644
+index 1070577..0db2596 100644
 --- a/lapce-app/src/config.rs
 +++ b/lapce-app/src/config.rs
-@@ -217 +217 @@ fn merge_config(
+@@ -45,6 +45,8 @@
+ const DEFAULT_SETTINGS: &str = include_str!("../../defaults/settings.toml");
+ const DEFAULT_LIGHT_THEME: &str = include_str!("../../defaults/light-theme.toml");
+ const DEFAULT_DARK_THEME: &str = include_str!("../../defaults/dark-theme.toml");
++const DEFAULT_STRIKE_DARK_THEME: &str =
++    include_str!("../../defaults/codestrike-dark-theme.toml");
+ const DEFAULT_ICON_THEME: &str = include_str!("../../defaults/icon-theme.toml");
+ 
+ static DEFAULT_CONFIG: Lazy<config::Config> = Lazy::new(LapceConfig::default_config);
+@@ -54,19 +56,19 @@
+ static DEFAULT_DARK_THEME_CONFIG: Lazy<config::Config> = Lazy::new(|| {
+     config::Config::builder()
+         .add_source(config::File::from_str(
+-            DEFAULT_DARK_THEME,
++            DEFAULT_STRIKE_DARK_THEME,
+             config::FileFormat::Toml,
+         ))
+         .build()
+         .unwrap()
+ });
+ 
+-/// The default theme is the dark theme.
++/// The default theme is the CodeStrike Dark theme.
+ static DEFAULT_DARK_THEME_COLOR_CONFIG: Lazy<ColorThemeConfig> = Lazy::new(|| {
+     let (_, theme) =
+-        LapceConfig::load_color_theme_from_str(DEFAULT_DARK_THEME).unwrap();
++        LapceConfig::load_color_theme_from_str(DEFAULT_STRIKE_DARK_THEME).unwrap();
+     theme.get::<ColorThemeConfig>("color-theme")
+-    .expect("Failed to load default dark theme. This is likely due to a missing or misnamed field in dark-theme.toml")
++    .expect("Failed to load default CodeStrike Dark theme. This is likely due to a missing or misnamed field in codestrike-dark-theme.toml")
+ });
+ 
+ static DEFAULT_ICON_THEME_CONFIG: Lazy<config::Config> = Lazy::new(|| {
+@@ -214,11 +216,15 @@ fn merge_config(
+         match workspace.kind {
+             LapceWorkspaceType::Local => {
+                 if let Some(path) = workspace.path.as_ref() {
 -                    let path = path.join("./.lapce/settings.toml");
-+                    let path = path.join("./.codestrike/settings.toml");
-diff --git a/lapce-app/src/doc.rs b/lapce-app/src/doc.rs
-index b20d13a1..630d8d79 100644
---- a/lapce-app/src/doc.rs
-+++ b/lapce-app/src/doc.rs
-@@ -76 +76,2 @@
--    command::{CommandKind, LapceCommand},
-+    alert::AlertButton,
-+    command::{CommandKind, InternalCommand, LapceCommand},
-@@ -493,0 +495,3 @@ pub fn handle_file_changed(&self, content: Rope) {
-+            if let DocContent::File { path, .. } = self.content.get_untracked() {
-+                self.common.proxy.clean_file_reloaded(path, self.rev());
-+            }
-@@ -1406,8 +1410,13 @@ pub fn save(&self, after_action: impl FnOnce() + 'static) {
--            let send = create_ext_action(self.scope, move |result| {
--                if let Ok(ProxyResponse::SaveResponse {}) = result {
--                    let current_rev = buffer.with_untracked(|buffer| buffer.rev());
--                    if current_rev == rev {
--                        buffer.update(|buffer| {
--                            buffer.set_pristine();
--                        });
--                        after_action();
-+            let internal_command = self.common.internal_command;
-+            let send = create_ext_action(
-+                self.scope,
-+                move |result: Result<ProxyResponse, lapce_rpc::RpcError>| {
-+                    match result {
-+                    Ok(ProxyResponse::SaveResponse {}) => {
-+                        let current_rev = buffer.with_untracked(|buffer| buffer.rev());
-+                        if current_rev == rev {
-+                            buffer.update(|buffer| {
-+                                buffer.set_pristine();
-+                            });
-+                            after_action();
-+                        }
-@@ -1414,0 +1424,11 @@ pub fn save(&self, after_action: impl FnOnce() + 'static) {
-+                    Err(err) => internal_command.send(InternalCommand::ShowAlert {
-+                        title: "CodeStrike could not save this file".to_string(),
-+                        msg: format!("{}. Your unsaved edits remain open. Check the file and any backup before retrying.", err.message),
-+                        buttons: vec![AlertButton {
-+                            text: "Keep editing".to_string(),
-+                            action: Rc::new(move || {
-+                                internal_command.send(InternalCommand::HideAlert);
-+                            }),
-+                        }],
-+                    }),
-+                    _ => {}
-@@ -1416 +1436,2 @@ pub fn save(&self, after_action: impl FnOnce() + 'static) {
--            });
-+                },
-+            );
++                    let legacy = path.join("./.lapce/settings.toml");
++                    let codestrike = path.join("./.codestrike/settings.toml");
+                     config = config::Config::builder()
+                         .add_source(config.clone())
+                         .add_source(
+-                            config::File::from(path.as_path()).required(false),
++                            config::File::from(legacy.as_path()).required(false),
++                        )
++                        .add_source(
++                            config::File::from(codestrike.as_path()).required(false),
+                         )
+                         .build()
+                         .unwrap_or_else(|_| config.clone());
+@@ -320,6 +326,9 @@ fn load_color_themes(
+         let (name, theme) =
+             Self::load_color_theme_from_str(DEFAULT_DARK_THEME).unwrap();
+         themes.insert(name.to_lowercase(), (name, theme));
++        let (name, theme) =
++            Self::load_color_theme_from_str(DEFAULT_STRIKE_DARK_THEME).unwrap();
++        themes.insert(name.to_lowercase(), (name, theme));
+ 
+         themes
+     }
 diff --git a/lapce-app/src/editor.rs b/lapce-app/src/editor.rs
-index d878e720..51e49fbd 100644
+index e47d0e0..522b9c5 100644
 --- a/lapce-app/src/editor.rs
 +++ b/lapce-app/src/editor.rs
-@@ -1085,4 +1085,6 @@ pub fn run_focus_command(
+@@ -1148,9 +1148,11 @@ pub fn run_focus_command(
+                 self.common.find.replace_focus.set(false);
+             }
+             FocusCommand::FocusReplaceEditor => {
 -                if self.common.find.replace_active.get_untracked() {
 -                    self.common.find.replace_focus.set(true);
 -                }
 +                self.common.find.replace_active.set(true);
 +                self.common.find.replace_focus.set(true);
-             }
++            }
 +            FocusCommand::GetCompletion => {
 +                self.update_completion(true);
-+            }
+             }
+             FocusCommand::InlineCompletionSelect => {
+                 self.select_inline_completion();
 diff --git a/lapce-app/src/editor/location.rs b/lapce-app/src/editor/location.rs
-index 35e79f56..e74885c7 100644
+index c6c4bc2..2a6ba64 100644
 --- a/lapce-app/src/editor/location.rs
 +++ b/lapce-app/src/editor/location.rs
-@@ -21,0 +22 @@ pub enum EditorPosition {
+@@ -21,6 +21,7 @@ pub struct EditorLocation {
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum EditorPosition {
+     Line(usize),
 +    LineCol(usize, usize),
-@@ -29,0 +31,3 @@ pub fn to_offset(&self, text: &impl RopeText) -> usize {
+     Position(Position),
+     Offset(usize),
+ }
+@@ -29,6 +30,9 @@ impl EditorPosition {
+     pub fn to_offset(&self, text: &impl RopeText) -> usize {
+         match self {
+             EditorPosition::Line(n) => text.first_non_blank_character_on_line(*n),
 +            EditorPosition::LineCol(line, byte_col) => {
-+                text.offset_of_line_col(*line, *byte_col)
++                offset_within(text.text(), text.offset_of_line_col(*line, *byte_col))
 +            }
+             EditorPosition::Position(position) => text.offset_of_position(position),
+             // The text can have changed since the offset was saved.
+             EditorPosition::Offset(offset) => offset_within(text.text(), *offset),
+diff --git a/lapce-app/src/file_explorer/view.rs b/lapce-app/src/file_explorer/view.rs
+index 906f344..e639dbd 100644
+--- a/lapce-app/src/file_explorer/view.rs
++++ b/lapce-app/src/file_explorer/view.rs
+@@ -210,16 +210,26 @@ fn file_node_text_view(
+                                 .padding_right(5.0)
+                                 .selectable(false)
+                         }),
+-                        Label::new(move || path.to_string_lossy().to_string())
+-                            .style(move |s| {
+-                                s.height(ui_line_height.get())
+-                                    .color(
+-                                        config
+-                                            .get()
+-                                            .color(LapceColor::PANEL_FOREGROUND_DIM),
+-                                    )
+-                                    .selectable(false)
+-                            }),
++                        Label::new(move || {
++                            let raw = path.to_string_lossy();
++                            if let Some(unc) = raw.strip_prefix(r"\\?\UNC\") {
++                                format!(r"\\{unc}")
++                            } else if let Some(stripped) = raw.strip_prefix(r"\\?\")
++                            {
++                                stripped.to_string()
++                            } else {
++                                raw.into_owned()
++                            }
++                        })
++                        .style(move |s| {
++                            s.height(ui_line_height.get())
++                                .color(
++                                    config
++                                        .get()
++                                        .color(LapceColor::PANEL_FOREGROUND_DIM),
++                                )
++                                .selectable(false)
++                        }),
+                     )),
+                 )
+             } else {
 diff --git a/lapce-app/src/global_search.rs b/lapce-app/src/global_search.rs
-index 557bf284..0d5b2c8c 100644
+index 346ed39..02cd729 100644
 --- a/lapce-app/src/global_search.rs
 +++ b/lapce-app/src/global_search.rs
-@@ -1 +1 @@
+@@ -1,4 +1,4 @@
 -use std::{ops::Range, path::PathBuf, rc::Rc};
 +use std::{ops::Range, path::PathBuf, rc::Rc, sync::Arc, thread};
-@@ -10,0 +11,3 @@
+ 
+ use floem::{
+     reactive::{Memo, RwSignal, Scope, SignalGet, SignalUpdate, SignalWith},
+@@ -7,6 +7,9 @@
+ };
+ use indexmap::IndexMap;
+ use lapce_core::{mode::Mode, selection::Selection};
 +use lapce_proxy::codestrike_replace::{
 +    self, AppliedFile, ReplacePreview, ReplaceQuery,
 +};
-@@ -43,0 +47 @@ pub struct GlobalSearchData {
+ use lapce_rpc::proxy::{ProxyResponse, SearchMatch};
+ use lapce_xi_rope::Rope;
+ 
+@@ -40,7 +43,15 @@ pub fn height(&self) -> f64 {
+ #[derive(Clone, Debug)]
+ pub struct GlobalSearchData {
+     pub editor: EditorData,
 +    pub replace_editor: EditorData,
-@@ -44,0 +49,7 @@ pub struct GlobalSearchData {
+     pub search_result: RwSignal<IndexMap<PathBuf, SearchMatchData>>,
 +    pub replace_preview: RwSignal<Option<Arc<ReplacePreview>>>,
 +    pub replace_status: RwSignal<String>,
 +    pub replace_expanded: RwSignal<bool>,
@@ -312,7 +857,13 @@ index 557bf284..0d5b2c8c 100644
 +    pub applied_replace: RwSignal<Option<(PathBuf, Vec<AppliedFile>)>>,
 +    preview_generation: RwSignal<u64>,
 +    refresh_generation: RwSignal<u64>,
-@@ -71 +82,6 @@ fn run_command(
+     pub main_split: MainSplitData,
+     pub common: Rc<CommonData>,
+ }
+@@ -67,7 +78,12 @@ fn run_command(
+             CommandKind::Edit(_)
+             | CommandKind::Move(_)
+             | CommandKind::MultiSelection(_) => {
 -                return self.editor.run_command(command, count, mods);
 +                let editor = if self.replace_focus.get_untracked() {
 +                    &self.replace_editor
@@ -320,18 +871,51 @@ index 557bf284..0d5b2c8c 100644
 +                    &self.editor
 +                };
 +                return editor.run_command(command, count, mods);
-@@ -79 +95,5 @@ fn receive_char(&self, c: &str) {
+             }
+             CommandKind::MotionMode(_) => {}
+         }
+@@ -75,15 +91,27 @@ fn run_command(
+     }
+ 
+     fn receive_char(&self, c: &str) {
 -        self.editor.receive_char(c);
 +        if self.replace_focus.get_untracked() {
 +            self.replace_editor.receive_char(c);
 +        } else {
 +            self.editor.receive_char(c);
 +        }
-@@ -110,0 +131 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+     }
+ 
+     fn ime_preedit(&self, text: &str, cursor: Option<(usize, usize)>) {
+-        self.editor.ime_preedit(text, cursor);
++        if self.replace_focus.get_untracked() {
++            self.replace_editor.ime_preedit(text, cursor);
++        } else {
++            self.editor.ime_preedit(text, cursor);
++        }
+     }
+ 
+     fn ime_commit(&self, text: &str) {
+-        self.editor.ime_commit(text);
++        if self.replace_focus.get_untracked() {
++            self.replace_editor.ime_commit(text);
++        } else {
++            self.editor.ime_commit(text);
++        }
+     }
+ }
+ 
+@@ -110,11 +138,22 @@ impl GlobalSearchData {
+     pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+         let common = main_split.common.clone();
+         let editor = main_split.editors.make_local(cx, common.clone());
 +        let replace_editor = main_split.editors.make_local(cx, common.clone());
-@@ -114,0 +136 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+         let search_result = cx.create_rw_signal(IndexMap::new());
+ 
+         let global_search = Self {
+             editor,
 +            replace_editor,
-@@ -115,0 +138,9 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+             search_result,
 +            replace_preview: cx.create_rw_signal(None),
 +            replace_status: cx.create_rw_signal(
 +                "Enter replacement text, then Preview changes.".to_string(),
@@ -341,9 +925,21 @@ index 557bf284..0d5b2c8c 100644
 +            applied_replace: cx.create_rw_signal(None),
 +            preview_generation: cx.create_rw_signal(0),
 +            refresh_generation: cx.create_rw_signal(0),
-@@ -123,0 +155 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+             main_split,
+             common,
+         };
+@@ -123,6 +162,7 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+             let global_search = global_search.clone();
+             let buffer = global_search.editor.doc().buffer;
+             cx.create_effect(move |_| {
 +                global_search.refresh_generation.get();
-@@ -153,0 +186,17 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+                 let pattern = buffer.with(|buffer| buffer.to_string());
+                 if pattern.is_empty() {
+                     global_search.search_result.update(|r| r.clear());
+@@ -162,9 +202,207 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+             });
+         }
+ 
 +        {
 +            let global_search = global_search.clone();
 +            let search_buffer = global_search.editor.doc().buffer;
@@ -361,7 +957,9 @@ index 557bf284..0d5b2c8c 100644
 +            });
 +        }
 +
-@@ -165,0 +215,182 @@ pub fn new(cx: Scope, main_split: MainSplitData) -> Self {
+         global_search
+     }
+ 
 +    pub fn preview_workspace_replace(&self) {
 +        tracing::info!("CodeStrike workspace replace preview requested");
 +        let workspace = &self.common.workspace;
@@ -403,8 +1001,7 @@ index 557bf284..0d5b2c8c 100644
 +        let generation = self.preview_generation.get_untracked() + 1;
 +        self.preview_generation.set(generation);
 +        let search = self.clone();
-+        let send = create_ext_action(
-+            self.common.scope,
++        let send = self.common.scope.create_sender(
 +            move |result: Result<ReplacePreview, String>| {
 +                if search.preview_generation.get_untracked() != generation {
 +                    return;
@@ -412,13 +1009,13 @@ index 557bf284..0d5b2c8c 100644
 +                match result {
 +                    Ok(plan) => {
 +                        search.replace_status.set(format!(
-+                        "Preview: {} matches in {} files; skipped {} unsupported, {} read-only, {} large.",
-+                        plan.match_count(),
-+                        plan.files.len(),
-+                        plan.skipped_unsupported,
-+                        plan.skipped_read_only,
-+                        plan.skipped_large,
-+                    ));
++                            "Preview: {} matches in {} files; skipped {} unsupported, {} read-only, {} large.",
++                            plan.match_count(),
++                            plan.files.len(),
++                            plan.skipped_unsupported,
++                            plan.skipped_read_only,
++                            plan.skipped_large,
++                        ));
 +                        search.replace_preview.set(Some(Arc::new(plan)));
 +                    }
 +                    Err(err) => {
@@ -473,8 +1070,8 @@ index 557bf284..0d5b2c8c 100644
 +                .map(|item| {
 +                    (
 +                        item.file.path.clone(),
-+                        codestrike_replace::fingerprint(&item.file.before),
-+                        codestrike_replace::fingerprint(&item.file.after),
++                        codestrike_replace::stamp(&item.file.before),
++                        codestrike_replace::stamp(&item.file.after),
 +                    )
 +                })
 +                .collect(),
@@ -523,8 +1120,8 @@ index 557bf284..0d5b2c8c 100644
 +                .map(|item| {
 +                    (
 +                        item.file.path.clone(),
-+                        codestrike_replace::fingerprint(&item.file.after),
-+                        codestrike_replace::fingerprint(&item.file.before),
++                        codestrike_replace::stamp(&item.file.after),
++                        codestrike_replace::stamp(&item.file.before),
 +                    )
 +                })
 +                .collect(),
@@ -544,44 +1141,94 @@ index 557bf284..0d5b2c8c 100644
 +        });
 +    }
 +
+     fn update_matches(&self, matches: IndexMap<PathBuf, Vec<SearchMatch>>) {
+         let current = self.search_result.get_untracked();
+ 
 diff --git a/lapce-app/src/palette.rs b/lapce-app/src/palette.rs
-index fb850137..c7ac84ff 100644
+index fb32c15..a6113a9 100644
 --- a/lapce-app/src/palette.rs
 +++ b/lapce-app/src/palette.rs
-@@ -886 +886 @@ fn set_run_configs(&self, content: String) {
+@@ -1054,7 +1054,7 @@ fn set_run_configs(&self, content: String) {
+         let configs: Option<RunDebugConfigs> = toml::from_str(&content).ok();
+         if configs.is_none() {
+             if let Some(path) = self.workspace.path.as_ref() {
 -                let path = path.join(".lapce").join("run.toml");
 +                let path = path.join(".codestrike").join("run.toml");
-@@ -945 +945 @@ fn get_run_configs(&self) {
+                 self.common
+                     .internal_command
+                     .send(InternalCommand::OpenFile { path });
+@@ -1113,7 +1113,7 @@ fn set_run_configs(&self, content: String) {
+ 
+     fn get_run_configs(&self) {
+         if let Some(workspace) = self.common.workspace.path.as_deref() {
 -            let run_toml = workspace.join(".lapce").join("run.toml");
 +            let run_toml = workspace.join(".codestrike").join("run.toml");
+             let (doc, new_doc) = self.main_split.get_doc(run_toml.clone(), None);
+             let palette = self.clone();
+             let run_id = self.run_id.get_untracked();
 diff --git a/lapce-app/src/panel/global_search_view.rs b/lapce-app/src/panel/global_search_view.rs
-index 0cc1edd..5d2b363 100644
+index 53fb793..cbdaa4f 100644
 --- a/lapce-app/src/panel/global_search_view.rs
 +++ b/lapce-app/src/panel/global_search_view.rs
-@@ -7,2 +7,5 @@ use floem::{
+@@ -1,10 +1,10 @@
+ use std::{path::PathBuf, rc::Rc, sync::Arc};
+ 
+ use floem::{
+-    ParentView, View,
++    HasViewId, ParentView, View,
+     event::listener,
+     reactive::{ReadSignal, SignalGet, SignalUpdate},
 -    style::{CursorStyle, Style},
--    views::{Decorators, container, label, scroll, stack, svg, virtual_stack},
 +    style::{CursorStyle, FlexWrap, Style},
-+    views::{
-+        Decorators, button, container, dyn_stack, label, scroll, stack, svg,
-+        virtual_stack,
-+    },
-@@ -37,0 +41,2 @@ pub fn global_search_panel(
+     views::{Decorators, Label, Scroll, Stack, Svg, VirtualStack},
+ };
+ use lapce_xi_rope::find::CaseMatching;
+@@ -15,8 +15,10 @@
+     command::InternalCommand,
+     config::{LapceConfig, color::LapceColor, icon::LapceIcons},
+     editor::location::{EditorLocation, EditorPosition},
++    focus_target::navigable,
+     focus_text::focus_text,
+     global_search::{GlobalSearchData, SearchMatchData},
++    keyed_stack::keyed_stack,
+     listener::Listener,
+     text_input::TextInputBuilder,
+     window_tab::{Focus, WindowTabData},
+@@ -36,8 +38,12 @@ pub fn global_search_panel(
+     let whole_word = global_search.common.find.whole_words;
+     let is_regex = global_search.common.find.is_regex;
+ 
 +    let replace_expanded = global_search.replace_expanded;
 +    let replace_focus = global_search.replace_focus;
-@@ -40 +45,3 @@ pub fn global_search_panel(
+     let focus = global_search.common.focus;
 -    let is_focused = move || focus.get() == Focus::Panel(PanelKind::Search);
 +    let is_focused = move || {
 +        focus.get() == Focus::Panel(PanelKind::Search) && !replace_focus.get()
 +    };
-@@ -91,0 +99 @@ pub fn global_search_panel(
-+                replace_focus.set(false);
-@@ -104 +112,3 @@ pub fn global_search_panel(
--        search_result(workspace, global_search, internal_command, config),
-+        workspace_replace_controls(global_search.clone(), config),
-+        search_result(workspace, global_search, internal_command, config)
-+            .style(move |s| s.apply_if(replace_expanded.get(), |s| s.hide())),
-@@ -109,0 +120,213 @@ pub fn global_search_panel(
+ 
+     Stack::new()
+         .children((
+@@ -99,6 +105,7 @@ pub fn global_search_panel(
+                             .style(|s| s.padding_left(6.0)),
+                         ))
+                         .on_event_cont(listener::PointerDown, move |_, _| {
++                            replace_focus.set(false);
+                             focus.set(Focus::Panel(PanelKind::Search));
+                         })
+                         .style(move |s| {
+@@ -113,12 +120,271 @@ pub fn global_search_panel(
+                         }),
+                 )
+                 .style(|s| s.width_full().padding(10.0)),
+-            search_result(workspace, global_search, internal_command, config),
++            workspace_replace_controls(global_search.clone(), config),
++            search_result(workspace, global_search, internal_command, config)
++                .style(move |s| s.apply_if(replace_expanded.get(), |s| s.hide())),
+         ))
+         .style(|s| s.absolute().size_full().flex_col())
+         .debug_name("Global Search Panel")
+ }
+ 
 +fn workspace_replace_controls(
 +    global_search: GlobalSearchData,
 +    config: ReadSignal<Arc<LapceConfig>>,
@@ -597,177 +1244,223 @@ index 0cc1edd..5d2b363 100644
 +    let apply_action = global_search.clone();
 +    let undo_action = global_search.clone();
 +    let replacement_input = TextInputBuilder::new()
++        .routed()
++        .tab_does_nothing()
 +        .is_focused(move || {
 +            focus.get() == Focus::Panel(PanelKind::Search) && replace_focus.get()
 +        })
 +        .build_editor(replace_editor)
-+        .on_event_cont(EventListener::PointerDown, move |_| {
++        .accessible_label("Replace with")
++        .on_event_cont(listener::PointerDown, move |_, _| {
 +            replace_focus.set(true);
 +            focus.set(Focus::Panel(PanelKind::Search));
 +        })
 +        .style(move |s| {
-+            s.width_pct(100.0)
++            s.width_full()
 +                .padding(5.0)
 +                .border(1.0)
 +                .border_radius(6.0)
 +                .border_color(config.get().color(LapceColor::LAPCE_BORDER))
 +        });
-+    let replacement_input_id = replacement_input.id();
++    let replacement_input_id = replacement_input.view_id();
 +
-+    stack((
-+        button(stack((
-+            svg(move || {
-+                config.get().ui_svg(if expanded.get() {
-+                    LapceIcons::ITEM_OPENED
-+                } else {
-+                    LapceIcons::ITEM_CLOSED
++    Stack::new()
++        .children((
++            Stack::new()
++                .children((
++                    Svg::new(move || {
++                        config.get().ui_svg(if expanded.get() {
++                            LapceIcons::ITEM_OPENED
++                        } else {
++                            LapceIcons::ITEM_CLOSED
++                        })
++                    })
++                    .style(move |s| {
++                        let size = config.get().ui.icon_size() as f32;
++                        s.size(size, size)
++                            .min_size(size, size)
++                            .color(config.get().color(LapceColor::LAPCE_ICON_ACTIVE))
++                    }),
++                    Label::new(|| "Workspace replace".to_string()),
++                ))
++                .on_event_stop(listener::Click, move |_, _| {
++                    expanded.update(|open| *open = !*open);
++                    if expanded.get_untracked() {
++                        replace_focus.set(true);
++                        focus.set(Focus::Panel(PanelKind::Search));
++                        replacement_input_id.request_focus();
++                    }
 +                })
-+            })
-+            .style(move |s| {
-+                let size = config.get().ui.icon_size() as f32;
-+                s.size(size, size)
-+                    .min_size(size, size)
-+                    .color(config.get().color(LapceColor::LAPCE_ICON_ACTIVE))
-+            }),
-+            label(|| "Workspace replace".to_string()),
++                .style(move |s| navigable(s, &config.get()))
++                .style(move |s| {
++                    s.width_full()
++                        .items_center()
++                        .gap(6.0)
++                        .padding(8.0)
++                        .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
++                        .hover(|s| {
++                            s.cursor(CursorStyle::Pointer).background(
++                                config
++                                    .get()
++                                    .color(LapceColor::PANEL_HOVERED_BACKGROUND),
++                            )
++                        })
++                }),
++            Stack::new()
++                .children((
++                    Label::new(|| "Replace with".to_string())
++                        .style(|s| s.font_bold().padding_bottom(4.0)),
++                    replacement_input,
++                    Stack::new()
++                        .children((
++                            workspace_replace_action_button(
++                                "Preview changes",
++                                move || applied.get().is_some(),
++                                move || preview_action.preview_workspace_replace(),
++                                config,
++                            ),
++                            workspace_replace_action_button(
++                                "Apply preview",
++                                move || {
++                                    applied.get().is_some()
++                                        || preview.get().is_none_or(|plan| {
++                                            plan.match_count() == 0
++                                        })
++                                },
++                                move || apply_action.apply_workspace_replace(),
++                                config,
++                            ),
++                            workspace_replace_action_button(
++                                "Undo last replace",
++                                move || applied.get().is_none(),
++                                move || undo_action.undo_workspace_replace(),
++                                config,
++                            ),
++                        ))
++                        .style(|s| {
++                            s.width_full()
++                                .flex_wrap(FlexWrap::Wrap)
++                                .gap(6.0)
++                                .padding_top(10.0)
++                        }),
++                    Label::new(move || status.get()).style(move |s| {
++                        s.color(config.get().color(LapceColor::EDITOR_FOREGROUND))
++                            .min_width(0.0)
++                            .padding_vert(8.0)
++                    }),
++                    Label::new(move || {
++                        if preview.get().is_some() {
++                            "Previewed changes".to_string()
++                        } else {
++                            "Preview results will appear here.".to_string()
++                        }
++                    })
++                    .style(move |s| {
++                        s.color(config.get().color(LapceColor::EDITOR_FOREGROUND))
++                            .font_bold()
++                            .padding_bottom(4.0)
++                    }),
++                    Scroll::new(
++                        keyed_stack(
++                            move || {
++                                let Some(plan) = preview.get() else {
++                                    return Vec::new();
++                                };
++                                let mut rows = Vec::new();
++                                for file in &plan.files {
++                                    let relative = file
++                                        .path
++                                        .strip_prefix(&plan.root)
++                                        .unwrap_or(&file.path);
++                                    rows.push((
++                                        true,
++                                        format!(
++                                            "{} ({} matches)",
++                                            relative.display(),
++                                            file.matches.len()
++                                        ),
++                                    ));
++                                    for found in &file.matches {
++                                        rows.push((
++                                            false,
++                                            format!(
++                                                "  {}:{}  {:?} => {:?}  | {}",
++                                                found.line,
++                                                found.column + 1,
++                                                found.found,
++                                                found.replacement,
++                                                found.context,
++                                            ),
++                                        ));
++                                    }
++                                }
++                                rows.into_iter().enumerate().collect::<Vec<_>>()
++                            },
++                            |(index, (is_file, row))| {
++                                (*index, *is_file, row.clone())
++                            },
++                            move |(_, (is_file, row))| {
++                                Label::new(move || row.clone()).style(move |s| {
++                                    s.min_width(0.0)
++                                        .width_full()
++                                        .text_ellipsis()
++                                        .padding_vert(if is_file {
++                                            5.0
++                                        } else {
++                                            3.0
++                                        })
++                                        .padding_left(if is_file {
++                                            6.0
++                                        } else {
++                                            12.0
++                                        })
++                                        .apply_if(is_file, |s| {
++                                            s.font_bold()
++                                                .background(config.get().color(
++                                                LapceColor::PANEL_HOVERED_BACKGROUND,
++                                            ))
++                                        })
++                                })
++                            },
++                        )
++                        .style(|s| s.flex_col().width_full()),
++                    )
++                    .style(|s| s.flex_grow(1.0f32).min_height(0.0).width_full()),
++                ))
++                .style(|s| {
++                    s.width_full()
++                        .padding(10.0)
++                        .flex_col()
++                        .flex_grow(1.0f32)
++                        .min_height(0.0)
++                })
++                .style(move |s| {
++                    s.width_full().apply_if(!expanded.get(), |s| s.hide())
++                }),
 +        ))
-+        .style(|s| s.items_center().gap(6.0)))
-+        .action(move || {
-+            expanded.update(|open| *open = !*open);
-+            if expanded.get_untracked() {
-+                replace_focus.set(true);
-+                focus.set(Focus::Panel(PanelKind::Search));
-+                replacement_input_id.request_focus();
++        .style(move |s| {
++            s.width_full()
++                .flex_col()
++                .z_index(2)
++                .apply_if(expanded.get(), |s| s.flex_grow(1.0f32).min_height(0.0))
++        })
++}
++
++fn workspace_replace_action_button(
++    text: &'static str,
++    is_disabled: impl Fn() -> bool + Copy + 'static,
++    on_click: impl Fn() + 'static,
++    config: ReadSignal<Arc<LapceConfig>>,
++) -> impl View {
++    Label::new(move || text.to_string())
++        .on_event_stop(listener::Click, move |_, _| {
++            if !is_disabled() {
++                on_click();
 +            }
 +        })
-+        .style(move |s| {
-+            s.width_pct(100.0)
-+                .padding(8.0)
-+                .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
-+                .hover(|s| {
-+                    s.cursor(CursorStyle::Pointer).background(
-+                        config.get().color(LapceColor::PANEL_HOVERED_BACKGROUND),
-+                    )
-+                })
-+                .focus_visible(|s| {
-+                    s.border(1.0)
-+                        .border_color(config.get().color(LapceColor::LAPCE_ICON_ACTIVE))
-+                })
-+        }),
-+        stack((
-+            label(|| "Replace with".to_string())
-+                .style(|s| s.font_bold().padding_bottom(4.0)),
-+            replacement_input,
-+            stack((
-+                button("Preview changes")
-+                    .action(move || preview_action.preview_workspace_replace())
-+                    .disabled(move || applied.get().is_some())
-+                    .style(move |s| workspace_replace_button_style(s, config)),
-+                button("Apply preview")
-+                    .action(move || apply_action.apply_workspace_replace())
-+                    .disabled(move || {
-+                        applied.get().is_some()
-+                            || preview
-+                                .get()
-+                                .map_or(true, |plan| plan.match_count() == 0)
-+                    })
-+                    .style(move |s| workspace_replace_button_style(s, config)),
-+                button("Undo last replace")
-+                    .action(move || undo_action.undo_workspace_replace())
-+                    .disabled(move || applied.get().is_none())
-+                    .style(move |s| workspace_replace_button_style(s, config)),
-+            ))
-+            .style(|s| {
-+                s.width_pct(100.0)
-+                    .flex_wrap(FlexWrap::Wrap)
-+                    .gap(6.0)
-+                    .padding_top(10.0)
-+            }),
-+            label(move || status.get()).style(move |s| {
-+                s.color(config.get().color(LapceColor::EDITOR_FOREGROUND))
-+                    .min_width(0.0)
-+                    .padding_vert(8.0)
-+            }),
-+            label(move || {
-+                if preview.get().is_some() {
-+                    "Previewed changes".to_string()
-+                } else {
-+                    "Preview results will appear here.".to_string()
-+                }
-+            })
-+            .style(move |s| {
-+                s.color(config.get().color(LapceColor::EDITOR_FOREGROUND))
-+                    .font_bold()
-+                    .padding_bottom(4.0)
-+            }),
-+            scroll(
-+                dyn_stack(
-+                    move || {
-+                        let Some(plan) = preview.get() else {
-+                            return Vec::new();
-+                        };
-+                        let mut rows = Vec::new();
-+                        for file in &plan.files {
-+                            let relative = file
-+                                .path
-+                                .strip_prefix(&plan.root)
-+                                .unwrap_or(&file.path);
-+                            rows.push((true, format!(
-+                                "{} ({} matches)",
-+                                relative.display(),
-+                                file.matches.len()
-+                            )));
-+                            for found in &file.matches {
-+                                rows.push((false, format!(
-+                                    "  {}:{}  {:?} => {:?}  | {}",
-+                                    found.line,
-+                                    found.column + 1,
-+                                    found.found,
-+                                    found.replacement,
-+                                    found.context,
-+                                )));
-+                            }
-+                        }
-+                        rows.into_iter().enumerate().collect::<Vec<_>>()
-+                    },
-+                    |(index, (is_file, row))| (*index, *is_file, row.clone()),
-+                    move |(_, (is_file, row))| {
-+                        label(move || row.clone()).style(move |s| {
-+                            s.min_width(0.0)
-+                                .width_pct(100.0)
-+                                .text_ellipsis()
-+                                .padding_vert(if is_file { 5.0 } else { 3.0 })
-+                                .padding_left(if is_file { 6.0 } else { 12.0 })
-+                                .apply_if(is_file, |s| {
-+                                    s.font_bold().background(config.get().color(
-+                                        LapceColor::PANEL_HOVERED_BACKGROUND,
-+                                    ))
-+                                })
-+                        })
-+                    },
-+                )
-+                .style(|s| s.flex_col()),
-+            )
-+            .style(|s| s.flex_grow(1.0).min_height(0.0).width_pct(100.0)),
-+        ))
-+        .style(|s| {
-+            s.width_pct(100.0)
-+                .padding(10.0)
-+                .flex_col()
-+                .flex_grow(1.0)
-+                .min_height(0.0)
-+        })
-+        .style(move |s| {
-+            s.width_pct(100.0)
-+                .apply_if(!expanded.get(), |s| s.hide())
-+        }),
-+    ))
-+    .style(move |s| {
-+        s.width_pct(100.0)
-+            .flex_col()
-+            .z_index(2)
-+            .apply_if(expanded.get(), |s| s.flex_grow(1.0).min_height(0.0))
-+    })
++        .style(move |s| navigable(s, &config.get()))
++        .style(move |s| s.set_disabled(is_disabled()))
++        .style(move |s| workspace_replace_button_style(s, config))
 +}
 +
 +fn workspace_replace_button_style(
@@ -776,7 +1469,8 @@ index 0cc1edd..5d2b363 100644
 +) -> Style {
 +    style
 +        .min_width(108.0)
-+        .flex_grow(1.0)
++        .flex_grow(1.0f32)
++        .justify_center()
 +        .padding(7.0)
 +        .border(1.0)
 +        .border_radius(6.0)
@@ -786,267 +1480,334 @@ index 0cc1edd..5d2b363 100644
 +            s.cursor(CursorStyle::Pointer)
 +                .background(config.get().color(LapceColor::PANEL_HOVERED_BACKGROUND))
 +        })
-+        .focus_visible(|s| {
-+            s.border_color(config.get().color(LapceColor::LAPCE_ICON_ACTIVE))
-+        })
 +        .disabled(|s| {
 +            s.color(config.get().color(LapceColor::EDITOR_DIM))
 +                .cursor(CursorStyle::Default)
 +        })
 +}
 +
-@@ -280 +503 @@ fn search_result(
--                                                        EditorPosition::Line(
-+                                                        EditorPosition::LineCol(
-@@ -282,0 +506 @@ fn search_result(
-+                                                            start,
-@@ -308 +532 @@ fn search_result(
--    .style(|s| s.size_pct(100.0, 100.0))
-+    .style(|s| s.width_pct(100.0).flex_grow(1.0).min_height(0.0))
+ fn search_result(
+     workspace: Arc<LapceWorkspace>,
+     global_search_data: GlobalSearchData,
+@@ -313,11 +579,12 @@ fn search_result(
+                                                     location: EditorLocation {
+                                                         path: path.clone(),
+                                                         position: Some(
+-                                                            EditorPosition::Line(
++                                                            EditorPosition::LineCol(
+                                                                 line_number
+                                                                     .saturating_sub(
+                                                                         1,
+                                                                     ),
++                                                                start,
+                                                             ),
+                                                         ),
+                                                         scroll_offset: None,
+@@ -343,5 +610,5 @@ fn search_result(
+             })
+             .style(|s| s.absolute().size_full())
+         })
+-        .style(|s| s.size_full())
++        .style(|s| s.width_full().flex_grow(1.0f32).min_height(0.0))
+ }
 diff --git a/lapce-app/src/plugin.rs b/lapce-app/src/plugin.rs
-index c229528f..a1ff42b9 100644
+index 0c351c3..66ac88b 100644
 --- a/lapce-app/src/plugin.rs
 +++ b/lapce-app/src/plugin.rs
-@@ -186 +186,3 @@ pub fn new(
+@@ -182,7 +182,9 @@ pub fn new(
+             common,
+         };
+ 
 -        plugin.load_available_volts("", 0, core_rpc.clone());
 +        if cfg!(feature = "codestrike-online-catalog") {
 +            plugin.load_available_volts("", 0, core_rpc.clone());
 +        }
-@@ -236 +238,3 @@ pub fn new(
+ 
+         {
+             let plugin = plugin.clone();
+@@ -231,7 +233,9 @@ pub fn new(
+                 plugin.available.query_id.update(|id| *id += 1);
+                 plugin.available.loading.set(false);
+                 plugin.available.volts.update(|v| v.clear());
 -                plugin.load_available_volts(&query, 0, core_rpc.clone());
 +                if cfg!(feature = "codestrike-online-catalog") {
 +                    plugin.load_available_volts(&query, 0, core_rpc.clone());
 +                }
-@@ -287 +291 @@ pub fn volt_installed(&self, volt: &VoltMetadata, icon: &Option<Vec<u8>>) {
+                 query
+             });
+         }
+@@ -282,7 +286,7 @@ pub fn volt_installed(&self, volt: &VoltMetadata, icon: &Option<Vec<u8>>) {
+         }
+ 
+         let latest = volt_data.latest;
 -        if !is_latest {
 +        if cfg!(feature = "codestrike-online-catalog") && !is_latest {
+             let url = format!(
+                 "https://plugins.lapce.dev/api/v1/plugins/{}/{}/latest",
+                 volt.author, volt.name
 diff --git a/lapce-app/src/terminal/panel.rs b/lapce-app/src/terminal/panel.rs
-index 81455b2d..90657bfe 100644
+index db43589..66df0e9 100644
 --- a/lapce-app/src/terminal/panel.rs
 +++ b/lapce-app/src/terminal/panel.rs
-@@ -521 +521 @@ fn get_run_config_by_name(&self, name: &str) -> Option<RunDebugConfig> {
--            let run_toml = workspace.join(".lapce").join("run.toml");
-+            let run_toml = workspace.join(".codestrike").join("run.toml");
+@@ -533,7 +533,7 @@ fn with_run_config_by_name(
+         let Some(workspace) = self.common.workspace.path.as_deref() else {
+             return then(None);
+         };
+-        let run_toml = workspace.join(".lapce").join("run.toml");
++        let run_toml = workspace.join(".codestrike").join("run.toml");
+         let (doc, _) = self.main_split.get_doc(run_toml, None);
+         let buffer = doc.buffer;
+         doc.when_loaded(self.common.scope, move || {
 diff --git a/lapce-app/src/title.rs b/lapce-app/src/title.rs
-index 59336034..b6cdf3db 100644
+index 88254b5..5d6f321 100644
 --- a/lapce-app/src/title.rs
 +++ b/lapce-app/src/title.rs
-@@ -47,8 +46,0 @@ fn left(
--        container(svg(move || config.get().ui_svg(LapceIcons::LOGO)).style(
--            move |s| {
--                let config = config.get();
--                s.size(16.0, 16.0)
--                    .color(config.color(LapceColor::LAPCE_ICON_ACTIVE))
--            },
--        ))
--        .style(move |s| s.margin_horiz(10.0).apply_if(is_macos, |s| s.hide())),
-@@ -380 +372 @@ fn right(
--                    .entry(MenuItem::new("About Lapce").action(move || {
-+                    .entry(MenuItem::new("About CodeStrike").action(move || {
+@@ -44,19 +44,6 @@ fn left(
+                 };
+                 s.width(75.0).apply_if(should_hide, |s| s.hide())
+             }),
+-            Stack::new()
+-                .children(
+-                    Svg::new(move || config.get().ui_svg(LapceIcons::LOGO)).style(
+-                        move |s| {
+-                            let config = config.get();
+-                            s.size(16.0, 16.0)
+-                                .color(config.color(LapceColor::LAPCE_ICON_ACTIVE))
+-                        },
+-                    ),
+-                )
+-                .style(move |s| {
+-                    s.margin_horiz(10.0).apply_if(is_macos, |s| s.hide())
+-                }),
+             not_clickable_icon(
+                 || LapceIcons::MENU,
+                 || false,
+@@ -375,7 +362,7 @@ fn right(
+                         config,
+                     )
+                     .popout_menu(move || {
+-                        Menu::new()
++                        let menu = Menu::new()
+                             .item("Command Palette", |i| {
+                                 i.action(move || {
+                                     workbench_command
+@@ -401,38 +388,38 @@ fn right(
+                                     workbench_command
+                                 .send(LapceWorkbenchCommand::OpenThemeColorSettings)
+                                 })
++                            });
++                        #[cfg(feature = "updater")]
++                        let menu = menu.separator().item(
++                            match latest_version.get_untracked() {
++                                Some(v) if update_in_progress.get_untracked() => {
++                                    format!("Update in progress ({v})")
++                                }
++                                Some(v) => format!("Restart to update ({v})"),
++                                None => "No update available".to_string(),
++                            },
++                            |i| {
++                                if latest_version.get_untracked().is_some()
++                                    && !update_in_progress.get_untracked()
++                                {
++                                    i.action(move || {
++                                        workbench_command.send(
++                                            LapceWorkbenchCommand::RestartToUpdate,
++                                        )
++                                    })
++                                } else {
++                                    i.enabled(false)
++                                }
++                            },
++                        );
++                        #[cfg(not(feature = "updater"))]
++                        let _ = (&latest_version, &update_in_progress);
++                        menu.separator().item("About CodeStrike", |i| {
++                            i.action(move || {
++                                workbench_command
++                                    .send(LapceWorkbenchCommand::ShowAbout)
+                             })
+-                            .separator()
+-                            .item(
+-                                match latest_version.get_untracked() {
+-                                    Some(v)
+-                                        if update_in_progress.get_untracked() =>
+-                                    {
+-                                        format!("Update in progress ({v})")
+-                                    }
+-                                    Some(v) => format!("Restart to update ({v})"),
+-                                    None => "No update available".to_string(),
+-                                },
+-                                |i| {
+-                                    if latest_version.get_untracked().is_some()
+-                                        && !update_in_progress.get_untracked()
+-                                    {
+-                                        i.action(move || {
+-                                            workbench_command
+-                                        .send(LapceWorkbenchCommand::RestartToUpdate)
+-                                        })
+-                                    } else {
+-                                        i.enabled(false)
+-                                    }
+-                                },
+-                            )
+-                            .separator()
+-                            .item("About Lapce", |i| {
+-                                i.action(move || {
+-                                    workbench_command
+-                                        .send(LapceWorkbenchCommand::ShowAbout)
+-                                })
+-                            })
++                        })
+                     }),
+                     Stack::new()
+                         .children(Label::new(|| "1".to_string()).style(move |s| {
 diff --git a/lapce-core/build.rs b/lapce-core/build.rs
-index d4a7d155..695113b6 100644
+index 1971c92..01782a5 100644
 --- a/lapce-core/build.rs
 +++ b/lapce-core/build.rs
-@@ -29 +29 @@ fn main() -> Result<()> {
+@@ -27,7 +27,7 @@ fn main() -> Result<()> {
+ 
+     #[rustfmt::skip]
+     let meta = format!(r#"
 -        pub const NAME: &str = "Lapce-{branch}";
 +        pub const NAME: &str = "CodeStrike";
+         pub const VERSION: &str = "{version}";
+         pub const TARGET: &str = "{target}";
+         pub const RELEASE: ReleaseType = ReleaseType::{branch};
 diff --git a/lapce-core/src/directory.rs b/lapce-core/src/directory.rs
-index 42849773..987b4a3c 100644
+index 84c7331..4450f2d 100644
 --- a/lapce-core/src/directory.rs
 +++ b/lapce-core/src/directory.rs
-@@ -16 +16 @@ fn project_dirs() -> Option<ProjectDirs> {
+@@ -6,6 +6,7 @@
+ 
+ /// The environment variable that names a profile folder when `--profile-dir` is not given.
+ pub const PROFILE_DIR_VAR: &str = "LAPCE_PROFILE_DIR";
++pub const CODESTRIKE_PROFILE_DIR_VAR: &str = "CODESTRIKE_PROFILE_DIR";
+ 
+ static PROFILE_DIR: OnceLock<PathBuf> = OnceLock::new();
+ 
+@@ -19,7 +20,12 @@ fn profile_dir_from(
+ }
+ 
+ fn profile_dir() -> Option<PathBuf> {
+-    profile_dir_from(PROFILE_DIR.get(), std::env::var_os(PROFILE_DIR_VAR))
++    profile_dir_from(
++        PROFILE_DIR.get(),
++        std::env::var_os(PROFILE_DIR_VAR)
++            .filter(|v| !v.is_empty())
++            .or_else(|| std::env::var_os(CODESTRIKE_PROFILE_DIR_VAR)),
++    )
+ }
+ 
+ fn created(dir: PathBuf) -> PathBuf {
+@@ -53,15 +59,15 @@ pub fn home_dir() -> Option<PathBuf> {
+ 
+     #[cfg(not(feature = "portable"))]
+     fn project_dirs() -> Option<ProjectDirs> {
 -        ProjectDirs::from("dev", "lapce", NAME)
-+        ProjectDirs::from("com", "ArtCraft", NAME)
-@@ -24 +24 @@ fn project_dirs() -> Option<ProjectDirs> {
++        ProjectDirs::from("", "", NAME)
+     }
+ 
+-    /// Return path adjacent to lapce executable when built as portable
++    /// Return path adjacent to CodeStrike executable when built as portable
+     #[cfg(feature = "portable")]
+     fn project_dirs() -> Option<ProjectDirs> {
+         if let Ok(current_exe) = std::env::current_exe() {
+             if let Some(parent) = current_exe.parent() {
 -                return ProjectDirs::from_path(parent.join("lapce-data"));
 +                return ProjectDirs::from_path(parent.join("codestrike-data"));
-diff --git a/lapce-proxy/Cargo.toml b/lapce-proxy/Cargo.toml
-index 6acc85df..ea2c9d08 100644
---- a/lapce-proxy/Cargo.toml
-+++ b/lapce-proxy/Cargo.toml
-@@ -69,0 +70,3 @@ branch = "lapce"
-+
-+[dev-dependencies]
-+tempfile = { workspace = true }
+             }
+             unreachable!("Couldn't obtain current process parent path");
+         }
 diff --git a/lapce-proxy/src/buffer.rs b/lapce-proxy/src/buffer.rs
-index d49951fa..ef014af9 100644
+index 2cd3ba5..aa287e1 100644
 --- a/lapce-proxy/src/buffer.rs
 +++ b/lapce-proxy/src/buffer.rs
-@@ -5,0 +6 @@
-+    hash::Hasher,
-@@ -7,0 +9 @@
-+    sync::atomic::{AtomicU64, Ordering},
-@@ -26,0 +29 @@ pub struct Buffer {
-+    disk_fingerprint: Option<u64>,
-@@ -31,2 +34,22 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--        let (s, read_only) = match load_file(&path) {
--            Ok(s) => (s, false),
-+        let loaded = (|| -> Result<(String, u64)> {
-+            let bytes = fs::read(&path)?;
-+            let fingerprint = fingerprint(&bytes);
-+            if bytes.starts_with(&[0xff, 0xfe]) || bytes.starts_with(&[0xfe, 0xff]) {
-+                return Err(anyhow!(
-+                    "Unsupported UTF-16 encoding; CodeStrike edits UTF-8 text only. This file is read-only"
-+                ));
-+            }
-+            if bytes.contains(&0) {
-+                return Err(anyhow!(
-+                    "Binary or unsupported encoded file contains NUL bytes; editing is disabled"
-+                ));
-+            }
-+            let text = String::from_utf8(bytes).map_err(|err| {
-+                anyhow!(
-+                    "Unsupported text encoding; CodeStrike edits UTF-8 text only ({err}). This file is read-only"
-+                )
-+            })?;
-+            Ok((text, fingerprint))
-+        })();
-+        let (s, read_only, disk_fingerprint) = match loaded {
-+            Ok((s, fingerprint)) => (s, false, Some(fingerprint)),
-@@ -38 +61 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--                            ("Permission Denied".to_string(), true)
-+                            ("Permission Denied".to_string(), true, None)
-@@ -40 +63 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--                        ErrorKind::NotFound => ("".to_string(), false),
-+                        ErrorKind::NotFound => ("".to_string(), false, None),
-@@ -42 +65 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--                            ("File too big (out of memory)".to_string(), false)
-+                            ("File too big (out of memory)".to_string(), true, None)
-@@ -44 +67 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--                        _ => (format!("Not supported: {err}"), true),
-+                        _ => (format!("Not supported: {err}"), true, None),
-@@ -46 +69 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
--                    None => (format!("Not supported: {err}"), true),
-+                    None => (format!("Not supported: {err}"), true, None),
-@@ -61,0 +85 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
-+            disk_fingerprint,
-@@ -86,0 +111,5 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
-+        if fingerprint_file(&path)? != self.disk_fingerprint {
-+            return Err(anyhow!(
-+                "file changed on disk; save a copy or reload before overwriting"
-+            ));
-+        }
-@@ -89,2 +118,2 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
--        if !new_file {
--            fs::copy(&path, bak_file_path)?;
-+        if bak_file_path.exists() {
-+            return Err(anyhow!("existing save backup must be recovered first"));
-@@ -99,7 +128,40 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
--        let mut f = fs::OpenOptions::new()
--            .create(true)
--            .write(true)
--            .truncate(true)
--            .open(&path)?;
--        for chunk in self.rope.iter_chunks(..self.rope.len()) {
--            f.write_all(chunk.as_bytes())?;
-+        static SAVE_ID: AtomicU64 = AtomicU64::new(0);
-+        let temp_path = path.parent().unwrap_or(Path::new(".")).join(format!(
-+            ".codestrike-save-{}-{}.tmp",
-+            std::process::id(),
-+            SAVE_ID.fetch_add(1, Ordering::Relaxed)
-+        ));
-+        let result = (|| -> Result<()> {
-+            let mut f = fs::OpenOptions::new()
-+                .create_new(true)
-+                .write(true)
-+                .open(&temp_path)?;
-+            for chunk in self.rope.iter_chunks(..self.rope.len()) {
-+                f.write_all(chunk.as_bytes())?;
-+            }
-+            f.sync_all()?;
-+            drop(f);
-+
-+            if fingerprint_file(&path)? != self.disk_fingerprint {
-+                return Err(anyhow!(
-+                    "file changed during save; original left untouched"
-+                ));
-+            }
-+            if !new_file {
-+                fs::rename(&path, bak_file_path)?;
-+            }
-+            if let Err(err) = fs::rename(&temp_path, &path) {
-+                if !new_file {
-+                    let _ = fs::rename(bak_file_path, &path);
+@@ -56,16 +56,42 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
+             Ok(read) => (read.stamp.clone(), read.mod_time),
+             Err(_) => (DiskStamp::NoFile, None),
+         };
+-        let (s, read_only) = match read.map(|read| String::from_utf8(read.bytes)) {
+-            Ok(Ok(s)) => (s, false),
+-            Ok(Err(err)) => (format!("Not supported: {}", err.utf8_error()), true),
++        let (s, read_only) = match read {
++            Ok(read) => {
++                if read.bytes.starts_with(&[0xff, 0xfe])
++                    || read.bytes.starts_with(&[0xfe, 0xff])
++                {
++                    (
++                        "Unsupported UTF-16 encoding; CodeStrike edits UTF-8 text only. This file is read-only"
++                            .to_string(),
++                        true,
++                    )
++                } else if read.bytes.contains(&0) {
++                    (
++                        "Binary or unsupported encoded file contains NUL bytes; editing is disabled"
++                            .to_string(),
++                        true,
++                    )
++                } else {
++                    match String::from_utf8(read.bytes) {
++                        Ok(s) => (s, false),
++                        Err(err) => (
++                            format!(
++                                "Unsupported text encoding; CodeStrike edits UTF-8 text only ({}). This file is read-only",
++                                err.utf8_error()
++                            ),
++                            true,
++                        ),
++                    }
 +                }
-+                return Err(err.into());
 +            }
-+            self.disk_fingerprint = fingerprint_file(&path)?;
-+            self.mod_time = get_mod_time(&path);
-+            if !new_file {
-+                fs::remove_file(bak_file_path)?;
-+            }
-+            Ok(())
-+        })();
-+        if result.is_err() {
-+            let _ = fs::remove_file(&temp_path);
-@@ -106,0 +169,2 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
-+        result
-+    }
-@@ -108,3 +172,14 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
--        self.mod_time = get_mod_time(&path);
--        if !new_file {
--            fs::remove_file(bak_file_path)?;
+             Err(err) => match err.kind() {
+                 ErrorKind::PermissionDenied => {
+                     ("Permission Denied".to_string(), true)
+                 }
+                 ErrorKind::NotFound => ("".to_string(), false),
+                 ErrorKind::OutOfMemory => {
+-                    ("File too big (out of memory)".to_string(), false)
++                    ("File too big (out of memory)".to_string(), true)
+                 }
+                 _ => (format!("Not supported: {err}"), true),
+             },
+@@ -250,6 +276,25 @@ pub fn save(
+         Ok(Saved::Written)
+     }
+ 
 +    pub fn accept_workspace_replacement(
 +        &mut self,
-+        before: u64,
-+        after: u64,
++        before: &DiskStamp,
++        after: &DiskStamp,
 +    ) -> Result<()> {
++        let current = disk::stamp_of_bytes(self.chunks());
 +        if self.read_only
-+            || self.disk_fingerprint != Some(before)
-+            || ![before, after]
-+                .contains(&fingerprint(self.rope.to_string().as_bytes()))
-+            || fingerprint_file(&self.path)? != Some(after)
++            || &self.text_from != before
++            || (&current != before && &current != after)
++            || &disk::stamp(&self.path)? != after
 +        {
 +            return Err(anyhow!(
 +                "open buffer changed while workspace replacement was applying"
 +            ));
-@@ -111,0 +187,4 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
-+        self.disk_fingerprint = Some(after);
-+        self.mod_time = get_mod_time(&self.path);
++        }
++        self.is_on_disk_as(after.clone());
 +        Ok(())
 +    }
-@@ -112,0 +192,12 @@ pub fn save(&mut self, rev: u64, create_parents: bool) -> Result<()> {
-+    pub fn accept_clean_reload(&mut self, rev: u64) -> Result<()> {
-+        let disk = fingerprint_file(&self.path)?;
-+        if self.read_only
-+            || self.rev != rev
-+            || disk != Some(fingerprint(self.rope.to_string().as_bytes()))
-+        {
-+            return Err(anyhow!(
-+                "clean reload no longer matches the open buffer and disk"
-+            ));
-+        }
-+        self.disk_fingerprint = disk;
-+        self.mod_time = get_mod_time(&self.path);
-@@ -350,0 +442,219 @@ pub fn get_mod_time<P: AsRef<Path>>(path: P) -> Option<SystemTime> {
 +
-+pub(crate) fn fingerprint(bytes: &[u8]) -> u64 {
-+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
-+    hasher.write(bytes);
-+    hasher.finish()
-+}
-+
-+fn fingerprint_file(path: &Path) -> Result<Option<u64>> {
-+    match fs::read(path) {
-+        Ok(bytes) => Ok(Some(fingerprint(&bytes))),
-+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
-+        Err(err) => Err(err.into()),
-+    }
-+}
+     pub fn update(
+         &mut self,
+         delta: &RopeDelta,
+@@ -938,3 +983,140 @@ fn a_kept_copy_goes_after_its_folder_is_renamed() {
+         assert_eq!(beside(&new), ["z.txt"]);
+     }
+ }
 +
 +#[cfg(test)]
 +mod codestrike_save_tests {
 +    use super::*;
 +
-+    fn fixture() -> (PathBuf, PathBuf) {
-+        static FIXTURE_ID: AtomicU64 = AtomicU64::new(0);
-+        let dir = std::env::temp_dir().join(format!(
-+            "codestrike-save-test-{}-{}",
-+            std::process::id(),
-+            FIXTURE_ID.fetch_add(1, Ordering::Relaxed)
-+        ));
-+        fs::create_dir(&dir).unwrap();
-+        let path = dir.join("main.rs");
++    fn fixture() -> (tempfile::TempDir, PathBuf) {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("main.rs");
 +        fs::write(&path, "original\n").unwrap();
 +        (dir, path)
 +    }
@@ -1056,142 +1817,80 @@ index d49951fa..ef014af9 100644
 +        let (dir, path) = fixture();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        buffer.rope = Rope::from("edited\n");
-+        buffer.save(buffer.rev, false).unwrap();
++        assert_eq!(
++            buffer.save(buffer.rev, false, &Overwrite::Nothing).unwrap(),
++            Saved::Written
++        );
 +        assert_eq!(fs::read_to_string(&path).unwrap(), "edited\n");
 +        assert_eq!(
 +            Buffer::new(BufferId::next(), path).rope.to_string(),
 +            "edited\n"
 +        );
-+        assert!(!dir.join("main.rs.bak").exists());
-+        fs::remove_dir_all(dir).unwrap();
++        assert!(!dir.path().join("main.rs.lapce-copy").exists());
 +    }
 +
 +    #[test]
 +    fn refuses_to_overwrite_an_external_change() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        buffer.rope = Rope::from("our edit\n");
 +        fs::write(&path, "external edit\n").unwrap();
-+        assert!(buffer.save(buffer.rev, false).is_err());
++        assert!(matches!(
++            buffer.save(buffer.rev, false, &Overwrite::Nothing).unwrap(),
++            Saved::Refused(_)
++        ));
 +        assert_eq!(fs::read_to_string(&path).unwrap(), "external edit\n");
-+        fs::remove_dir_all(dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn accepted_clean_reload_allows_a_later_save() {
-+        let (dir, path) = fixture();
-+        let mut buffer = Buffer::new(BufferId::next(), path.clone());
-+        fs::write(&path, "external edit\n").unwrap();
-+        buffer.rope = Rope::from("external edit\n");
-+        buffer.rev += 1;
-+        buffer.accept_clean_reload(buffer.rev).unwrap();
-+        buffer.rope = Rope::from("external edit\nlocal edit\n");
-+        buffer.rev += 1;
-+        buffer.save(buffer.rev, false).unwrap();
-+        assert_eq!(fs::read(&path).unwrap(), b"external edit\nlocal edit\n");
-+        fs::remove_dir_all(dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn clean_reload_ack_refuses_a_stale_revision() {
-+        let (dir, path) = fixture();
-+        let mut buffer = Buffer::new(BufferId::next(), path.clone());
-+        fs::write(&path, "external edit\n").unwrap();
-+        buffer.rope = Rope::from("external edit\nlocal edit\n");
-+        buffer.rev += 2;
-+        assert!(buffer.accept_clean_reload(buffer.rev - 1).is_err());
-+        assert!(buffer.save(buffer.rev, false).is_err());
-+        assert_eq!(fs::read(&path).unwrap(), b"external edit\n");
-+        fs::remove_dir_all(dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn clean_reload_ack_refuses_unsaved_content() {
-+        let (dir, path) = fixture();
-+        let mut buffer = Buffer::new(BufferId::next(), path.clone());
-+        fs::write(&path, "external edit\n").unwrap();
-+        buffer.rope = Rope::from("unsaved local edit\n");
-+        buffer.rev += 1;
-+        assert!(buffer.accept_clean_reload(buffer.rev).is_err());
-+        assert!(buffer.save(buffer.rev, false).is_err());
-+        assert_eq!(fs::read(&path).unwrap(), b"external edit\n");
-+        fs::remove_dir_all(dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn clean_reload_ack_refuses_disk_changes_after_the_reload() {
-+        let (dir, path) = fixture();
-+        let mut buffer = Buffer::new(BufferId::next(), path.clone());
-+        fs::write(&path, "external edit\n").unwrap();
-+        buffer.rope = Rope::from("external edit\n");
-+        buffer.rev += 1;
-+        fs::write(&path, "newer external edit\n").unwrap();
-+        assert!(buffer.accept_clean_reload(buffer.rev).is_err());
-+        buffer.rope = Rope::from("external edit\nlocal edit\n");
-+        buffer.rev += 1;
-+        assert!(buffer.save(buffer.rev, false).is_err());
-+        assert_eq!(fs::read(&path).unwrap(), b"newer external edit\n");
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +
 +    #[test]
 +    fn workspace_replacement_refreshes_snapshot_for_later_normal_save() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        fs::write(&path, "workspace replacement\n").unwrap();
 +        buffer
 +            .accept_workspace_replacement(
-+                fingerprint(b"original\n"),
-+                fingerprint(b"workspace replacement\n"),
++                &disk::stamp_of_bytes([b"original\n".as_slice()]),
++                &disk::stamp_of_bytes([b"workspace replacement\n".as_slice()]),
 +            )
 +            .unwrap();
 +        buffer.rope = Rope::from("later editor save\n");
-+        buffer.save(buffer.rev, false).unwrap();
++        assert_eq!(
++            buffer.save(buffer.rev, false, &Overwrite::Nothing).unwrap(),
++            Saved::Written
++        );
 +        assert_eq!(fs::read(&path).unwrap(), b"later editor save\n");
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +
 +    #[test]
 +    fn workspace_replacement_refuses_dirty_open_buffer_snapshot() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        buffer.rope = Rope::from("unsaved local edit\n");
 +        fs::write(&path, "workspace replacement\n").unwrap();
 +        assert!(
 +            buffer
 +                .accept_workspace_replacement(
-+                    fingerprint(b"original\n"),
-+                    fingerprint(b"workspace replacement\n"),
++                    &disk::stamp_of_bytes([b"original\n".as_slice()]),
++                    &disk::stamp_of_bytes([b"workspace replacement\n".as_slice()]),
 +                )
 +                .is_err()
 +        );
 +        assert_eq!(fs::read(&path).unwrap(), b"workspace replacement\n");
-+        fs::remove_dir_all(dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn refuses_to_replace_an_existing_backup() {
-+        let (dir, path) = fixture();
-+        let mut buffer = Buffer::new(BufferId::next(), path.clone());
-+        buffer.rope = Rope::from("our edit\n");
-+        let backup = dir.join("main.rs.bak");
-+        fs::write(&backup, "keep this backup\n").unwrap();
-+        assert!(buffer.save(buffer.rev, false).is_err());
-+        assert_eq!(fs::read_to_string(&path).unwrap(), "original\n");
-+        assert_eq!(fs::read_to_string(&backup).unwrap(), "keep this backup\n");
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +
 +    #[test]
 +    fn preserves_utf8_bom_crlf_and_unicode_across_save_and_reopen() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        let original = b"\xef\xbb\xbflet caf\xc3\xa9 = 1;\r\n";
 +        fs::write(&path, original).unwrap();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        assert!(!buffer.read_only);
 +        assert_eq!(buffer.rope.to_string(), "\u{feff}let café = 1;\r\n");
 +        buffer.rope = Rope::from("\u{feff}let café = 2;\r\n");
-+        buffer.save(buffer.rev, false).unwrap();
++        assert_eq!(
++            buffer.save(buffer.rev, false, &Overwrite::Nothing).unwrap(),
++            Saved::Written
++        );
 +        assert_eq!(
 +            fs::read(&path).unwrap(),
 +            b"\xef\xbb\xbflet caf\xc3\xa9 = 2;\r\n"
@@ -1200,28 +1899,29 @@ index d49951fa..ef014af9 100644
 +            Buffer::new(BufferId::next(), path).rope.to_string(),
 +            "\u{feff}let café = 2;\r\n"
 +        );
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +
 +    #[test]
 +    fn preserves_unicode_utf8_lf_without_adding_a_bom() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        fs::write(&path, "let π = 1;\n").unwrap();
 +        let mut buffer = Buffer::new(BufferId::next(), path.clone());
 +        assert!(!buffer.read_only);
 +        buffer.rope = Rope::from("let π = 2;\n");
-+        buffer.save(buffer.rev, false).unwrap();
++        assert_eq!(
++            buffer.save(buffer.rev, false, &Overwrite::Nothing).unwrap(),
++            Saved::Written
++        );
 +        assert_eq!(fs::read(&path).unwrap(), "let π = 2;\n".as_bytes());
 +        assert_eq!(
 +            Buffer::new(BufferId::next(), path).rope.to_string(),
 +            "let π = 2;\n"
 +        );
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +
 +    #[test]
 +    fn rejects_unsupported_encodings_and_binary_without_writing() {
-+        let (dir, path) = fixture();
++        let (_dir, path) = fixture();
 +        for (bytes, reason) in [
 +            (b"caf\xe9\n".as_slice(), "UTF-8"),
 +            (b"\xff\xfeA\0".as_slice(), "UTF-16"),
@@ -1232,18 +1932,17 @@ index d49951fa..ef014af9 100644
 +            assert!(buffer.read_only);
 +            assert!(buffer.rope.to_string().contains(reason));
 +            buffer.rope = Rope::from("attempted overwrite");
-+            assert!(buffer.save(buffer.rev, false).is_err());
++            assert!(buffer.save(buffer.rev, false, &Overwrite::Nothing).is_err());
 +            assert_eq!(fs::read(&path).unwrap(), bytes);
 +        }
-+        fs::remove_dir_all(dir).unwrap();
 +    }
 +}
 diff --git a/lapce-proxy/src/codestrike_replace.rs b/lapce-proxy/src/codestrike_replace.rs
 new file mode 100644
-index 00000000..7344416a
+index 0000000..3196e95
 --- /dev/null
 +++ b/lapce-proxy/src/codestrike_replace.rs
-@@ -0,0 +1,525 @@
+@@ -0,0 +1,557 @@
 +//! Bounded, local-only workspace replacement with an explicit preview and checked undo.
 +use std::{
 +    fs::{self, File, OpenOptions},
@@ -1253,6 +1952,8 @@ index 00000000..7344416a
 +};
 +
 +use anyhow::{Context, Result, bail};
++use lapce_core::directory::Directory;
++use lapce_rpc::disk::DiskStamp;
 +use regex::RegexBuilder;
 +
 +const MAX_FILE_BYTES: u64 = 2 * 1024 * 1024;
@@ -1261,8 +1962,8 @@ index 00000000..7344416a
 +const MAX_MATCHES: usize = 500;
 +static TRANSACTION_ID: AtomicU64 = AtomicU64::new(0);
 +
-+pub fn fingerprint(bytes: &[u8]) -> u64 {
-+    crate::buffer::fingerprint(bytes)
++pub fn stamp(bytes: &[u8]) -> DiskStamp {
++    crate::disk::stamp_of_bytes([bytes])
 +}
 +
 +#[derive(Clone, Debug)]
@@ -1503,6 +2204,34 @@ index 00000000..7344416a
 +    ))
 +}
 +
++fn unique_undo_backup_path(path: &Path) -> PathBuf {
++    let id = TRANSACTION_ID.fetch_add(1, Ordering::Relaxed);
++    let staging_dir = Directory::cache_directory()
++        .unwrap_or_else(std::env::temp_dir)
++        .join("replace-undo");
++    let _ = fs::create_dir_all(&staging_dir);
++    staging_dir.join(format!(
++        "codestrike-replace-backup-{}-{id}-{}",
++        std::process::id(),
++        path.file_name().unwrap_or_default().to_string_lossy()
++    ))
++}
++
++#[cfg(windows)]
++fn stage_backup_copy(source: &Path, backup: &Path) -> Result<()> {
++    if fs::hard_link(source, backup).is_ok() {
++        return Ok(());
++    }
++    let mut input = File::open(source)?;
++    let mut out = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(backup)?;
++    std::io::copy(&mut input, &mut out)?;
++    out.sync_all()?;
++    Ok(())
++}
++
 +#[cfg(windows)]
 +fn locked_file(path: &Path, expected: &[u8]) -> Result<File> {
 +    use std::os::windows::fs::OpenOptionsExt;
@@ -1525,7 +2254,7 @@ index 00000000..7344416a
 +fn write_checked(path: &Path, expected: &[u8], desired: &[u8]) -> Result<PathBuf> {
 +    let _lock = locked_file(path, expected)?;
 +    let temp = unique_path(path, "replace-temp");
-+    let backup = unique_path(path, "replace-backup");
++    let backup = unique_undo_backup_path(path);
 +    let mut output = OpenOptions::new()
 +        .write(true)
 +        .create_new(true)
@@ -1536,14 +2265,16 @@ index 00000000..7344416a
 +        output.sync_all()?;
 +        drop(output);
 +        // create_new semantics: a pre-existing backup can never be overwritten.
-+        fs::hard_link(path, &backup)?;
++        stage_backup_copy(path, &backup)?;
 +        if !matches_bytes(path, expected)? {
 +            bail!("File changed during replacement: {}", path.display());
 +        }
 +        fs::remove_file(path)?;
 +        if let Err(err) = fs::hard_link(&temp, path) {
 +            // Restore only when the path is still absent; never overwrite a new writer.
-+            let _ = fs::hard_link(&backup, path);
++            if !path.exists() {
++                let _ = fs::copy(&backup, path);
++            }
 +            return Err(err.into());
 +        }
 +        Ok(())
@@ -1770,10 +2501,13 @@ index 00000000..7344416a
 +    }
 +}
 diff --git a/lapce-proxy/src/dispatch.rs b/lapce-proxy/src/dispatch.rs
-index 35a42c8d..fc9e518b 100644
+index 00502fd..f748410 100644
 --- a/lapce-proxy/src/dispatch.rs
 +++ b/lapce-proxy/src/dispatch.rs
-@@ -54,0 +55,71 @@
+@@ -55,6 +55,77 @@
+ const OPEN_FILE_EVENT_TOKEN: WatchToken = WatchToken(1);
+ const WORKSPACE_EVENT_TOKEN: WatchToken = WatchToken(2);
+ 
 +fn open_buffer_path<T>(
 +    buffers: &HashMap<PathBuf, T>,
 +    event_path: &Path,
@@ -1845,36 +2579,56 @@ index 35a42c8d..fc9e518b 100644
 +    }
 +}
 +
-@@ -119,0 +191,3 @@ fn handle_notification(&mut self, rpc: ProxyNotification) {
-+                let Some(path) = open_buffer_path(&self.buffers, &path) else {
-+                    return;
-+                };
-@@ -144,0 +219,32 @@ fn handle_notification(&mut self, rpc: ProxyNotification) {
-+            CleanFileReloaded { path, rev } => {
-+                if let Some(buffer) = self.buffers.get_mut(&path) {
-+                    if let Err(err) = buffer.accept_clean_reload(rev) {
-+                        tracing::debug!(
-+                            "Clean file reload snapshot not accepted: {err}"
-+                        );
+ pub struct Dispatcher {
+     workspace: Option<PathBuf>,
+     pub proxy_rpc: ProxyRpcHandler,
+@@ -126,12 +197,17 @@ fn handle_notification(&mut self, rpc: ProxyNotification) {
+             }
+             OpenFileChanged { path } => {
+                 // It can be a folder, that came or went with what is in it.
+-                let open: Vec<_> = self
++                let mut open: Vec<_> = self
+                     .buffers
+                     .keys()
+                     .filter(|open| open.starts_with(&path))
+                     .cloned()
+                     .collect();
++                if open.is_empty() {
++                    if let Some(exact) = open_buffer_path(&self.buffers, &path) {
++                        open.push(exact);
 +                    }
 +                }
-+            }
+                 for path in open {
+                     self.open_file_reported(path);
+                 }
+@@ -165,6 +241,37 @@ fn handle_notification(&mut self, rpc: ProxyNotification) {
+                     buffer.text_from = on_disk;
+                 }
+             }
 +            WorkspaceFilesReplaced { files } => {
 +                for (path, before, after) in files {
-+                    if let Some(buffer) = self.buffers.get_mut(&path) {
++                    let key = open_buffer_path(&self.buffers, &path)
++                        .unwrap_or_else(|| self.current_path(path));
++                    if let Some(buffer) = self.buffers.get_mut(&key) {
 +                        if let Err(err) =
-+                            buffer.accept_workspace_replacement(before, after)
++                            buffer.accept_workspace_replacement(&before, &after)
 +                        {
 +                            tracing::error!(
 +                                "Workspace replacement buffer refresh: {err}"
 +                            );
 +                            continue;
 +                        }
-+                        match load_file(&path) {
-+                            Ok(content) => self.core_rpc.open_file_changed(
-+                                path,
-+                                FileChanged::Change(content),
-+                            ),
++                        match disk::read(&key) {
++                            Ok(read) => {
++                                buffer.mod_time = read.mod_time;
++                                buffer.deleted = false;
++                                let content = match String::from_utf8(read.bytes) {
++                                    Ok(text) => FileChanged::Change(text),
++                                    Err(_) => FileChanged::Unreadable,
++                                };
++                                self.core_rpc
++                                    .open_file_changed(key, content, read.stamp);
++                            }
 +                            Err(err) => tracing::error!(
 +                                "Workspace replacement file refresh: {err}"
 +                            ),
@@ -1882,23 +2636,40 @@ index 35a42c8d..fc9e518b 100644
 +                    }
 +                }
 +            }
+             Update { path, delta, rev } => {
+                 let path = self.current_path(path);
+                 let Some(buffer) = self.buffers.get_mut(&path) else {
 diff --git a/lapce-proxy/src/lib.rs b/lapce-proxy/src/lib.rs
-index 62067e17..4d150fb8 100644
+index 19cf302..19c4b13 100644
 --- a/lapce-proxy/src/lib.rs
 +++ b/lapce-proxy/src/lib.rs
-@@ -4,0 +5 @@
+@@ -2,6 +2,7 @@
+ 
+ pub mod buffer;
+ pub mod cli;
 +pub mod codestrike_replace;
+ pub mod disk;
+ pub mod dispatch;
+ pub mod plugin;
 diff --git a/lapce-proxy/src/plugin/psp.rs b/lapce-proxy/src/plugin/psp.rs
+index c2a8b24..4103026 100644
 --- a/lapce-proxy/src/plugin/psp.rs
 +++ b/lapce-proxy/src/plugin/psp.rs
-@@ -1114,1 +1114,3 @@ pub fn handle_notification(
-                 let volt_display_name = self.volt_display_name.clone();
+@@ -1015,6 +1015,8 @@ pub fn process_request(
+ 
+                 let spawned_by = self.server_rpc.plugin_id;
+                 let plugin_id = PluginId::next();
 +                let core_rpc = catalog_rpc.core_rpc.clone();
 +                let failure_title = format!("Language server: {volt_display_name}");
-@@ -1129,1 +1131,10 @@ pub fn handle_notification(
+                 self.spawned_lsp
+                     .insert(plugin_id, SpawnedLspInfo { resp: Some(resp) });
+                 thread::spawn(move || {
+@@ -1031,7 +1033,15 @@ pub fn process_request(
+                         params.server_args,
+                         params.options,
+                     ) {
 -                        tracing::error!("{:?}", err);
-+                        let failure_message =
-+                            "Local language server unavailable. Check its path in workspace settings.";
++                        let failure_message = "Local language server unavailable. Check its path in workspace settings.";
 +                        tracing::error!("{failure_message}: {err:?}");
 +                        core_rpc.show_message(
 +                            failure_title,
@@ -1907,25 +2678,60 @@ diff --git a/lapce-proxy/src/plugin/psp.rs b/lapce-proxy/src/plugin/psp.rs
 +                                message: failure_message.to_string(),
 +                            },
 +                        );
+                     }
+                 });
+             }
+@@ -1126,6 +1136,8 @@ pub fn handle_notification(
+                 let catalog_rpc = self.catalog_rpc.clone();
+                 let volt_id = self.volt_id.clone();
+                 let volt_display_name = self.volt_display_name.clone();
++                let core_rpc = catalog_rpc.core_rpc.clone();
++                let failure_title = format!("Language server: {volt_display_name}");
+                 thread::spawn(move || {
+                     if let Err(err) = LspClient::start(
+                         catalog_rpc,
+@@ -1140,7 +1152,15 @@ pub fn handle_notification(
+                         params.server_args,
+                         params.options,
+                     ) {
+-                        tracing::error!("{:?}", err);
++                        let failure_message = "Local language server unavailable. Check its path in workspace settings.";
++                        tracing::error!("{failure_message}: {err:?}");
++                        core_rpc.show_message(
++                            failure_title,
++                            ShowMessageParams {
++                                typ: MessageType::ERROR,
++                                message: failure_message.to_string(),
++                            },
++                        );
+                     }
+                 });
+             }
 diff --git a/lapce-rpc/src/proxy.rs b/lapce-rpc/src/proxy.rs
-index b58b2ad3..7e870672 100644
+index 2896b03..3c174b7 100644
 --- a/lapce-rpc/src/proxy.rs
 +++ b/lapce-rpc/src/proxy.rs
-@@ -240,0 +241,7 @@ pub enum ProxyNotification {
-+    CleanFileReloaded {
-+        path: PathBuf,
-+        rev: u64,
-+    },
+@@ -293,6 +293,9 @@ pub enum ProxyNotification {
+         path: PathBuf,
+         on_disk: DiskStamp,
+     },
 +    WorkspaceFilesReplaced {
-+        files: Vec<(PathBuf, u64, u64)>,
++        files: Vec<(PathBuf, DiskStamp, DiskStamp)>,
 +    },
-@@ -595,0 +603,4 @@ pub fn notification(&self, notification: ProxyNotification) {
-+    pub fn workspace_files_replaced(&self, files: Vec<(PathBuf, u64, u64)>) {
+     UpdatePluginConfigs {
+         configs: HashMap<String, HashMap<String, serde_json::Value>>,
+     },
+@@ -697,6 +700,13 @@ pub fn notification(&self, notification: ProxyNotification) {
+         }
+     }
+ 
++    pub fn workspace_files_replaced(
++        &self,
++        files: Vec<(PathBuf, DiskStamp, DiskStamp)>,
++    ) {
 +        self.notification(ProxyNotification::WorkspaceFilesReplaced { files });
 +    }
 +
-@@ -1096,0 +1108,4 @@ pub fn update(&self, path: PathBuf, delta: RopeDelta, rev: u64) {
-+    pub fn clean_file_reloaded(&self, path: PathBuf, rev: u64) {
-+        self.notification(ProxyNotification::CleanFileReloaded { path, rev });
-+    }
-+
+     pub fn lsp_cancel(&self, id: i32) {
+         self.notification(ProxyNotification::LspCancel { id });
+     }

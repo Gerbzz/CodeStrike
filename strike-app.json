@@ -1,0 +1,24 @@
+{
+  "app_id": "codestrike",
+  "name": "CodeStrike",
+  "publisher": "Pro WebDev Solutions",
+  "channel_version": "0.4.6+lapce.17e106ff",
+  "upstream_repo": "https://github.com/lapce/lapce",
+  "upstream_base_sha": "17e106ff3681ba31a894ab22e6156f6003c494a5",
+  "msrv": "1.98.0",
+  "exe": "CodeStrike.exe",
+  "cli_exe": "codestrike-core-tool.exe",
+  "appdata_roaming": "%APPDATA%\\CodeStrike",
+  "appdata_local": "%LOCALAPPDATA%\\CodeStrike",
+  "file_associations": [
+    ".rs",
+    ".toml",
+    ".json",
+    ".md",
+    ".ts",
+    ".tsx",
+    ".js",
+    ".py",
+    ".ps1"
+  ]
+}

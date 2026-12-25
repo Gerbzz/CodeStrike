@@ -4,7 +4,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $source = Join-Path $root 'editor\lapce'
 $patch = Join-Path $root 'editor\patches\codestrike-lapce.patch'
 $logo = Join-Path $root 'assets\branding\CodeStrike.png'
-$pinned = 'b012cef466741528f338879fa708355217fc40bd'
+$pinned = '17e106ff3681ba31a894ab22e6156f6003c494a5'
 $logoSha256 = '0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76'
 
 if (-not (Test-Path -LiteralPath $source -PathType Container)) {
@@ -20,11 +20,11 @@ if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Lapce submodule has unreviewed loca
 $actualLogo = (Get-FileHash -LiteralPath $logo -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actualLogo -ne $logoSha256) { throw 'CodeStrike logo differs from the approved provenance hash.' }
 
-& git -C $source apply --check --unidiff-zero -- $patch
+& git -C $source apply --check -- $patch
 if ($LASTEXITCODE -ne 0) { throw 'Migration patch does not apply cleanly to pinned Lapce.' }
-& git -C $source apply --unidiff-zero -- $patch
+& git -C $source apply -- $patch
 if ($LASTEXITCODE -ne 0) { throw 'Migration patch failed.' }
 & git -C $source diff --check
 if ($LASTEXITCODE -ne 0) { throw 'Migration patch introduced whitespace errors.' }
 
-Write-Output 'Pinned Lapce source prepared for the CodeStrike editor candidate.'
+Write-Output 'Pinned Lapce source prepared for the CodeStrike editor.'
