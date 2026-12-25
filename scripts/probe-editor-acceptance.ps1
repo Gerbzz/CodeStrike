@@ -426,8 +426,8 @@ try {
             Capture-Candidate 'clean_reload_save_failure'
             $logRoots = @(
                 $localData,
-                (Join-Path $env:LOCALAPPDATA 'ArtCraft\CodeStrike'),
-                (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'ArtCraft\CodeStrike')
+                (Join-Path $env:LOCALAPPDATA 'CodeStrike'),
+                (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'CodeStrike')
             ) | Select-Object -Unique
             $logs = @($logRoots | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
                 Get-ChildItem -LiteralPath $_ -Recurse -File -Filter 'lapce*.log' -ErrorAction SilentlyContinue
