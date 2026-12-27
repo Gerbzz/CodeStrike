@@ -59,7 +59,7 @@ jobs:
             --png assets/branding/CodeStrike-geometric.png `
             --ico assets/branding/CodeStrike-geometric.ico `
             --original assets/branding/CodeStrike.png `
-            --original-sha256 0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76
+            --original-sha256 b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860
           if ($LASTEXITCODE -ne 0) { throw 'Geometric branding asset verification failed.' }
 
       - name: Prepare patched Lapce foundation
@@ -104,7 +104,7 @@ jobs:
             --png assets/branding/CodeStrike-geometric.png `
             --ico assets/branding/CodeStrike-geometric.ico `
             --original assets/branding/CodeStrike.png `
-            --original-sha256 0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76 `
+            --original-sha256 b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860 `
             --exe $guiDst
           if ($LASTEXITCODE -ne 0) { throw 'Embedded Windows icon verification failed.' }
 

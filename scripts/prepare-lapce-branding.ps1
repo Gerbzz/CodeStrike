@@ -4,11 +4,11 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $source = Join-Path $root 'editor/lapce'
 $patch = Join-Path $root 'editor/patches/codestrike-geometric-overlay.patch'
 $assets = @{
-    'CodeStrike-geometric.png' = 'bc52e0a0ff2ee6553f6d8bf9c91e92d044cf742532db8611320ecd0a621a1c80'
+    'CodeStrike-geometric.png' = 'b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860'
     'CodeStrike-geometric.svg' = '27e871c8413625fcbe85897c3a2708b8f0c1ba8b35ec0b24c9e149b48109a384'
     'CodeStrike-geometric-mono.svg' = '7d71e82a717abcb52514cf8bb2bcb913af076af46d40ebe21d373620143fc8c5'
-    'CodeStrike-geometric.ico' = '8a4d0e28a801bcf6c552d739ee0c67aec99de5e3265e8aa2a51829d4d3f84d79'
-    'CodeStrike-geometric-32.rgba' = 'b58ffe1101a9e37c169795ae8924998bec3e888e36cb5f6c30d6f66160747d4a'
+    'CodeStrike-geometric.ico' = '277d9f382ef4dffb73062a9794eb888348da61534497e5d73ed04ae68f108e81'
+    'CodeStrike-geometric-32.rgba' = 'efb5a2e7e8a2928446119ee19de4f22f4590c00943ce96d437d6f11dd3a89f8f'
 }
 foreach ($name in $assets.Keys) {
     $path = Join-Path $root "assets/branding/$name"

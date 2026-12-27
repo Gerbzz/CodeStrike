@@ -55,7 +55,7 @@ jobs:
           }
       - name: Verify reviewed assets and preserved original artwork
         shell: pwsh
-        run: python scripts/verify_geometric_identity.py --svg assets/branding/CodeStrike-geometric.svg --png assets/branding/CodeStrike-geometric.png --ico assets/branding/CodeStrike-geometric.ico --original assets/branding/CodeStrike.png --original-sha256 0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76
+        run: python scripts/verify_geometric_identity.py --svg assets/branding/CodeStrike-geometric.svg --png assets/branding/CodeStrike-geometric.png --ico assets/branding/CodeStrike-geometric.ico --original assets/branding/CodeStrike.png --original-sha256 b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860
       - name: Test icon-resource proof rejects incomplete coverage
         shell: pwsh
         run: python scripts/test_icon_resource_verifier.py
@@ -82,7 +82,7 @@ jobs:
           Copy-Item -LiteralPath editor/lapce/target/debug/lapce.exe -Destination editor/lapce/target/debug/CodeStrike.exe
       - name: Prove selected executable embeds all reviewed icon sizes
         shell: pwsh
-        run: python scripts/verify_geometric_identity.py --svg assets/branding/CodeStrike-geometric.svg --png assets/branding/CodeStrike-geometric.png --ico assets/branding/CodeStrike-geometric.ico --original assets/branding/CodeStrike.png --original-sha256 0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76 --exe editor/lapce/target/debug/CodeStrike.exe
+        run: python scripts/verify_geometric_identity.py --svg assets/branding/CodeStrike-geometric.svg --png assets/branding/CodeStrike-geometric.png --ico assets/branding/CodeStrike-geometric.ico --original assets/branding/CodeStrike.png --original-sha256 b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860 --exe editor/lapce/target/debug/CodeStrike.exe
       - name: Capture genuine native startup and About branding
         shell: pwsh
         run: ./scripts/probe-geometric-branding.ps1

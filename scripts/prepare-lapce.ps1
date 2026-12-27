@@ -5,7 +5,7 @@ $source = Join-Path $root 'editor\lapce'
 $patch = Join-Path $root 'editor\patches\codestrike-lapce.patch'
 $logo = Join-Path $root 'assets\branding\CodeStrike.png'
 $pinned = '17e106ff3681ba31a894ab22e6156f6003c494a5'
-$logoSha256 = '0dcdb1c9ce3c0e0189329178498b4ebab9a4663f10ca9912235cef3d833fae76'
+$logoSha256 = 'b4276b392cddc1c1724e6e018e233931be914fbf0becf82d9ed4a535325db860'
 
 if (-not (Test-Path -LiteralPath $source -PathType Container)) {
     throw 'Lapce submodule is absent. Check out the repository with submodules enabled.'

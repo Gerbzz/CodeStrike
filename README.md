@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/CodeStrike-website-source-file-v2.svg" alt="CodeStrike source file icon" width="144" height="144">
+  <img src="assets/branding/CodeStrike.png" alt="Approved CodeStrike PWDS Strike v2 logo" width="160" height="160">
 </p>
 
 <h1 align="center">CodeStrike</h1>
