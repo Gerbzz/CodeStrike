@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="154" viewBox="0 0 960 154" role="img" aria-labelledby="title desc">
+  <title id="title">Three core pillars of CodeStrike</title>
+  <desc id="desc">Edit locally in Rust, preview workspace diffs before writing, and roll back safely with Checked Undo.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2=".35">
+      <stop stop-color="#0f1522"/>
+      <stop offset=".55" stop-color="#0d1320"/>
+      <stop offset="1" stop-color="#0c1524"/>
+    </linearGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#38bdf8" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ice">
+      <stop stop-color="#7dd3fc" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="edge"><rect x="1" y="1" width="958" height="152" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#base)" d="M0 0h960v154H0z"/>
+    <ellipse fill="url(#sky)" cx="153" cy="45" rx="183" ry="110"/>
+    <ellipse fill="url(#ice)" cx="487" cy="39" rx="180" ry="119"/>
+    <ellipse fill="url(#sky)" cx="800" cy="42" rx="150" ry="109"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".17" d="M320 39v76m320-76v76"/>
+    <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Pillar 1: Edit locally (code brackets icon) -->
+      <g stroke="#7dd3fc">
+        <path d="M138 38 122 54l16 16"/>
+        <path d="M182 38 198 54l-16 16"/>
+        <path stroke="#38bdf8" d="M167 32 153 76"/>
+      </g>
+      <!-- Pillar 2: Preview diffs (bounded preview frame + checkmark) -->
+      <g stroke="#7dd3fc">
+        <rect x="449" y="30" width="62" height="48" rx="9"/>
+        <path d="M451 43h58"/>
+        <path stroke="#38bdf8" d="m467 60 9 8 16-16"/>
+      </g>
+      <!-- Pillar 3: Checked undo (guarded undo arc + badge) -->
+      <g stroke="#7dd3fc">
+        <path d="M778 44h28a16 16 0 1 1 0 32h-16"/>
+        <path stroke="#38bdf8" d="m788 33-11 11 11 11"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#f4f8ff">
+      <text x="160" y="122">Edit locally</text>
+      <text x="480" y="122">Preview diffs</text>
+      <text x="800" y="122">Checked undo</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="958" height="152" rx="22" stroke="#364860" stroke-width="2" fill="none"/>
+</svg>
