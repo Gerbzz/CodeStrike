@@ -1,6 +1,6 @@
 diff --git a/defaults/codestrike-dark-theme.toml b/defaults/codestrike-dark-theme.toml
 new file mode 100644
-index 0000000..bb0580a
+index 0000000..ede6ac8
 --- /dev/null
 +++ b/defaults/codestrike-dark-theme.toml
 @@ -0,0 +1,208 @@
@@ -20,26 +20,26 @@ index 0000000..bb0580a
 +drop-shadow-width = 0
 +
 +[color-theme.base]
-+black = "#111318"
++black = "#121212"
 +blue = "#60A5FA"
 +cyan = "#38BDF8"
 +green = "#4ADE80"
-+grey = "#2A303D"
++grey = "#2A2A2A"
 +magenta = "#C084FC"
 +orange = "#F97316"
 +purple = "#C084FC"
 +red = "#F87171"
-+white = "#E5E7EB"
++white = "#FFFFFF"
 +yellow = "#FBBF24"
 +
 +primary-background = "$black"
-+secondary-background = "#181B22"
-+current-background = "#1F2430"
++secondary-background = "#181818"
++current-background = "#242424"
 +text = "$white"
-+dim-text = "#8B95A5"
++dim-text = "#B3B3B3"
 +
 +[color-theme.syntax]
-+"comment" = "$dim-text"
++"comment" = "#8A8A8A"
 +"constant" = "$yellow"
 +"type" = "$yellow"
 +"typeAlias" = "$yellow"
@@ -77,7 +77,7 @@ index 0000000..bb0580a
 +"markup.bold" = "$yellow"
 +"markup.italic" = "$cyan"
 +"markup.list" = "$orange"
-+"markup.link.url" = "$blue"
++"markup.link.url" = "$orange"
 +"markup.link.label" = "$purple"
 +"markup.link.text" = "$purple"
 +
@@ -89,60 +89,60 @@ index 0000000..bb0580a
 +[color-theme.ui]
 +"lapce.error" = "$red"
 +"lapce.warn" = "$yellow"
-+"lapce.dropdown_shadow" = "#050608"
-+"lapce.border" = "#262B36"
-+"lapce.scroll_bar" = "#353C4DCC"
++"lapce.dropdown_shadow" = "#000000"
++"lapce.border" = "#2A2A2A"
++"lapce.scroll_bar" = "#3E3E3ECC"
 +
 +"lapce.button.primary.background" = "#F97316"
-+"lapce.button.primary.foreground" = "#111318"
++"lapce.button.primary.foreground" = "#000000"
 +
 +"lapce.tab.active.background" = "$primary-background"
 +"lapce.tab.active.foreground" = "$text"
 +"lapce.tab.active.underline" = "#F97316"
 +
 +"lapce.tab.inactive.background" = "$secondary-background"
-+"lapce.tab.inactive.foreground" = "#9CA3AF"
++"lapce.tab.inactive.foreground" = "#B3B3B3"
 +"lapce.tab.inactive.underline" = "#00000000"
 +
-+"lapce.tab.separator" = "#262B36"
++"lapce.tab.separator" = "#2A2A2A"
 +
 +"lapce.icon.active" = "$text"
 +"lapce.icon.inactive" = "$dim-text"
 +
-+"lapce.remote.icon" = "#111318"
++"lapce.remote.icon" = "#000000"
 +"lapce.remote.local" = "#F97316"
 +"lapce.remote.connected" = "#4ADE80"
 +"lapce.remote.connecting" = "#FBBF24"
 +"lapce.remote.disconnected" = "#F87171"
 +
-+"lapce.plugin.name" = "#F3F4F6"
++"lapce.plugin.name" = "#FFFFFF"
 +"lapce.plugin.description" = "$text"
-+"lapce.plugin.author" = "#9CA3AF"
++"lapce.plugin.author" = "#B3B3B3"
 +
 +"editor.background" = "$primary-background"
 +"editor.foreground" = "$text"
 +"editor.dim" = "$dim-text"
 +"editor.focus" = "#F97316"
 +"editor.caret" = "#F97316"
-+"editor.selection" = "#2A3242"
-+"editor.current_line" = "#181C24"
++"editor.selection" = "#383838"
++"editor.current_line" = "#1A1A1A"
 +"editor.debug_break_line" = "#F973162E"
-+"editor.link" = "$blue"
-+"editor.visible_whitespace" = "#2A303D"
-+"editor.indent_guide" = "#232834"
++"editor.link" = "$orange"
++"editor.visible_whitespace" = "#2E2E2E"
++"editor.indent_guide" = "#262626"
 +"editor.drag_drop_background" = "#F9731633"
-+"editor.drag_drop_tab_background" = "#0B0D1266"
-+"editor.sticky_header_background" = "#14171E"
++"editor.drag_drop_tab_background" = "#00000066"
++"editor.sticky_header_background" = "#141414"
 +
-+"inlay_hint.foreground" = "#9CA3AF"
-+"inlay_hint.background" = "#1F2430CC"
++"inlay_hint.foreground" = "#B3B3B3"
++"inlay_hint.background" = "#242424CC"
 +
 +"error_lens.error.foreground" = "$red"
 +"error_lens.error.background" = "#F871711F"
 +"error_lens.warning.foreground" = "$yellow"
 +"error_lens.warning.background" = "#FBBF241F"
 +"error_lens.other.foreground" = "$dim-text"
-+"error_lens.other.background" = "#8B95A51F"
++"error_lens.other.background" = "#B3B3B31F"
 +
 +"completion_lens.foreground" = "$dim-text"
 +
@@ -150,7 +150,7 @@ index 0000000..bb0580a
 +"source_control.removed" = "#F87171CC"
 +"source_control.modified" = "#F97316CC"
 +
-+"tooltip.background" = "#181B22"
++"tooltip.background" = "#242424"
 +"tooltip.foreground" = "$text"
 +
 +"palette.background" = "$secondary-background"
@@ -175,43 +175,43 @@ index 0000000..bb0580a
 +"panel.current.background" = "$current-background"
 +"panel.current.foreground" = "$text"
 +"panel.current.foreground.dim" = "$dim-text"
-+"panel.hovered.background" = "#252B38"
-+"panel.hovered.active.background" = "#2E3646"
++"panel.hovered.background" = "#282828"
++"panel.hovered.active.background" = "#333333"
 +"panel.hovered.foreground" = "$text"
 +"panel.hovered.foreground.dim" = "$dim-text"
 +
 +"status.background" = "$secondary-background"
 +"status.foreground" = "$text"
 +"status.modal.normal.background" = "$orange"
-+"status.modal.normal.foreground" = "$black"
++"status.modal.normal.foreground" = "#000000"
 +"status.modal.insert.background" = "$blue"
-+"status.modal.insert.foreground" = "$black"
++"status.modal.insert.foreground" = "#000000"
 +"status.modal.visual.background" = "$yellow"
-+"status.modal.visual.foreground" = "$black"
++"status.modal.visual.foreground" = "#000000"
 +"status.modal.terminal.background" = "$purple"
-+"status.modal.terminal.foreground" = "$black"
++"status.modal.terminal.foreground" = "#000000"
 +
-+"markdown.blockquote" = "#9CA3AF"
++"markdown.blockquote" = "#B3B3B3"
 +
 +"terminal.cursor" = "$orange"
 +"terminal.foreground" = "$text"
-+"terminal.background" = "$primary-background"
-+"terminal.white" = "$white"
-+"terminal.black" = "$black"
++"terminal.background" = "#000000"
++"terminal.white" = "#E5E5E5"
++"terminal.black" = "#121212"
 +"terminal.red" = "$red"
 +"terminal.blue" = "$blue"
 +"terminal.green" = "$green"
 +"terminal.yellow" = "$yellow"
 +"terminal.cyan" = "$cyan"
 +"terminal.magenta" = "$magenta"
-+"terminal.bright_white" = "#F9FAFB"
++"terminal.bright_white" = "#FFFFFF"
 +"terminal.bright_red" = "$red"
 +"terminal.bright_blue" = "$blue"
 +"terminal.bright_green" = "$green"
 +"terminal.bright_yellow" = "$yellow"
 +"terminal.bright_cyan" = "$cyan"
 +"terminal.bright_magenta" = "$magenta"
-+"terminal.bright_black" = "#4B5563"
++"terminal.bright_black" = "#525252"
 diff --git a/defaults/settings.toml b/defaults/settings.toml
 index caa15ac..9a3e316 100644
 --- a/defaults/settings.toml
@@ -344,7 +344,7 @@ index c2aee71..acf8624 100644
      })
      .debug_name("About Popup")
 diff --git a/lapce-app/src/app.rs b/lapce-app/src/app.rs
-index b975a09..735fc4c 100644
+index b975a09..74c62b7 100644
 --- a/lapce-app/src/app.rs
 +++ b/lapce-app/src/app.rs
 @@ -46,7 +46,7 @@
@@ -388,7 +388,7 @@ index b975a09..735fc4c 100644
      }
  
      pub fn new_window(&self, folder: Option<PathBuf>) {
-@@ -2573,6 +2573,183 @@ fn tooltip_tip<V: View + 'static>(
+@@ -2573,6 +2573,198 @@ fn tooltip_tip<V: View + 'static>(
      })
  }
  
@@ -406,7 +406,7 @@ index b975a09..735fc4c 100644
 +                    .border(1.0)
 +                    .border_radius(4.0)
 +                    .border_color(config.color(LapceColor::LAPCE_BORDER))
-+                    .background(config.color(LapceColor::PANEL_BACKGROUND))
++                    .background(config.color(LapceColor::PANEL_CURRENT_BACKGROUND))
 +                    .color(config.color(LapceColor::EDITOR_FOREGROUND))
 +                    .font_size(11.0)
 +            }),
@@ -458,25 +458,34 @@ index b975a09..735fc4c 100644
 +                                .style(move |s| navigable(s, &config.get()))
 +                                .style(move |s| {
 +                                    let config = config.get();
++                                    let primary = config.color(
++                                        LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
++                                    );
++                                    let is_strike =
++                                        primary == Color::from_rgb8(0xF9, 0x73, 0x16);
++                                    let hover_bg = if is_strike {
++                                        Color::from_rgb8(0xFB, 0x92, 0x3C)
++                                    } else {
++                                        primary.multiply_alpha(0.88)
++                                    };
++                                    let active_bg = if is_strike {
++                                        Color::from_rgb8(0xEA, 0x58, 0x0C)
++                                    } else {
++                                        primary.multiply_alpha(0.75)
++                                    };
 +                                    s.padding_vert(10.0)
 +                                        .padding_horiz(20.0)
 +                                        .border_radius(6.0)
 +                                        .font_bold()
-+                                        .background(config.color(
-+                                            LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
-+                                        ))
++                                        .background(primary)
 +                                        .color(config.color(
 +                                            LapceColor::LAPCE_BUTTON_PRIMARY_FOREGROUND,
 +                                        ))
-+                                        .hover(|s| {
-+                                            s.cursor(CursorStyle::Pointer).background(
-+                                                config
-+                                                    .color(
-+                                                        LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND,
-+                                                    )
-+                                                    .multiply_alpha(0.88),
-+                                            )
++                                        .hover(move |s| {
++                                            s.cursor(CursorStyle::Pointer)
++                                                .background(hover_bg)
 +                                        })
++                                        .active(move |s| s.background(active_bg))
 +                                }),
 +                            Label::new(|| "Open file".to_string())
 +                                .on_event_stop(listener::Click, move |_, _| {
@@ -494,9 +503,12 @@ index b975a09..735fc4c 100644
 +                                        .border_color(
 +                                            config.color(LapceColor::LAPCE_BORDER),
 +                                        )
-+                                        .background(
-+                                            config.color(LapceColor::PANEL_BACKGROUND),
-+                                        )
++                                        .background(config.color(
++                                            LapceColor::PANEL_CURRENT_BACKGROUND,
++                                        ))
++                                        .color(config.color(
++                                            LapceColor::EDITOR_FOREGROUND,
++                                        ))
 +                                        .hover(|s| {
 +                                            s.cursor(CursorStyle::Pointer).background(
 +                                                config.color(
@@ -521,9 +533,12 @@ index b975a09..735fc4c 100644
 +                                        .border_color(
 +                                            config.color(LapceColor::LAPCE_BORDER),
 +                                        )
-+                                        .background(
-+                                            config.color(LapceColor::PANEL_BACKGROUND),
-+                                        )
++                                        .background(config.color(
++                                            LapceColor::PANEL_CURRENT_BACKGROUND,
++                                        ))
++                                        .color(config.color(
++                                            LapceColor::EDITOR_FOREGROUND,
++                                        ))
 +                                        .hover(|s| {
 +                                            s.cursor(CursorStyle::Pointer).background(
 +                                                config.color(
@@ -572,7 +587,7 @@ index b975a09..735fc4c 100644
  fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
      let workbench_size = window_tab_data.common.workbench_size;
      let main_split_width = window_tab_data.main_split.width;
-@@ -2586,7 +2763,14 @@ fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
+@@ -2586,7 +2778,14 @@ fn workbench(window_tab_data: Rc<WindowTabData>) -> impl View {
                  let window_tab_data = window_tab_data.clone();
                  Stack::new()
                      .children((
@@ -588,7 +603,7 @@ index b975a09..735fc4c 100644
                          panel_container_view(
                              window_tab_data,
                              PanelContainerPosition::Bottom,
-@@ -4326,8 +4510,8 @@ fn window(window_data: WindowData) -> impl View {
+@@ -4326,8 +4525,8 @@ fn window(window_data: WindowData) -> impl View {
              .or_else(|| window_tabs.last())
              .and_then(|(_, window_tab)| window_tab.workspace.display());
          match workspace {
@@ -599,7 +614,7 @@ index b975a09..735fc4c 100644
          }
      })
      .on_event_stop(listener::ImeEnabled, move |_, _| {
-@@ -4439,7 +4623,7 @@ pub fn launch() {
+@@ -4439,7 +4638,7 @@ pub fn launch() {
      let (wait, new) = (cli.wait, cli.new);
  
      let (reload_handle, _guard) = logging::logging();
@@ -608,7 +623,7 @@ index b975a09..735fc4c 100644
  
      register_vendored_fonts();
  
-@@ -4491,7 +4675,7 @@ pub fn launch() {
+@@ -4491,7 +4690,7 @@ pub fn launch() {
              .env("LAPCE_LOG", "lapce_app::app=error,off")
              .spawn()
          {
@@ -617,7 +632,7 @@ index b975a09..735fc4c 100644
              std::process::exit(1);
          };
          return;
-@@ -4564,7 +4748,7 @@ pub fn launch() {
+@@ -4564,7 +4763,7 @@ pub fn launch() {
      #[cfg(feature = "automation")]
      let _automation = cli.automation.then(start_automation);
  
@@ -626,7 +641,7 @@ index b975a09..735fc4c 100644
      #[cfg(feature = "automation")]
      let config = config.activate(!cli.automation);
      let (app_data, app) = AppData::start(
-@@ -4587,6 +4771,7 @@ pub fn launch() {
+@@ -4587,6 +4786,7 @@ pub fn launch() {
          });
      }
  
@@ -634,7 +649,7 @@ index b975a09..735fc4c 100644
      {
          let cx = Scope::new();
          let app_data = app_data.clone();
-@@ -4840,9 +5025,9 @@ pub fn window_menu(
+@@ -4840,9 +5040,9 @@ pub fn window_menu(
      workbench_command: Listener<LapceWorkbenchCommand>,
  ) -> Menu {
      Menu::new()
@@ -646,7 +661,7 @@ index b975a09..735fc4c 100644
                      i.action(move || {
                          workbench_command.send(LapceWorkbenchCommand::ShowAbout)
                      })
-@@ -4863,7 +5048,7 @@ pub fn window_menu(
+@@ -4863,7 +5063,7 @@ pub fn window_menu(
                      })
                  })
                  .separator()
@@ -655,7 +670,7 @@ index b975a09..735fc4c 100644
                      i.action(move || {
                          workbench_command.send(LapceWorkbenchCommand::Quit);
                      })
-@@ -4871,7 +5056,7 @@ pub fn window_menu(
+@@ -4871,7 +5071,7 @@ pub fn window_menu(
              if cfg!(target_os = "macos") {
                  menu = menu
                      .separator()
@@ -742,6 +757,19 @@ index 1070577..0db2596 100644
  
          themes
      }
+diff --git a/lapce-app/src/config/color_theme.rs b/lapce-app/src/config/color_theme.rs
+index b9c0d97..c08618a 100644
+--- a/lapce-app/src/config/color_theme.rs
++++ b/lapce-app/src/config/color_theme.rs
+@@ -240,7 +240,7 @@ fn test_resolve() {
+         // test that it falls through to the dark theme for unspecified color
+         assert_eq!(
+             lapce_config.color("lapce.warn"),
+-            Color::from_rgb8(0xE5, 0xC0, 0x7B),
++            Color::from_rgb8(0xFB, 0xBF, 0x24),
+             "Failed to get from fallback dark theme"
+         ); // $yellow
+         // test that our custom variable worked
 diff --git a/lapce-app/src/editor.rs b/lapce-app/src/editor.rs
 index e47d0e0..522b9c5 100644
 --- a/lapce-app/src/editor.rs
@@ -1167,7 +1195,7 @@ index fb32c15..a6113a9 100644
              let palette = self.clone();
              let run_id = self.run_id.get_untracked();
 diff --git a/lapce-app/src/panel/global_search_view.rs b/lapce-app/src/panel/global_search_view.rs
-index 53fb793..cbdaa4f 100644
+index 53fb793..0ed349e 100644
 --- a/lapce-app/src/panel/global_search_view.rs
 +++ b/lapce-app/src/panel/global_search_view.rs
 @@ -1,10 +1,10 @@
@@ -1216,7 +1244,7 @@ index 53fb793..cbdaa4f 100644
                              focus.set(Focus::Panel(PanelKind::Search));
                          })
                          .style(move |s| {
-@@ -113,12 +120,271 @@ pub fn global_search_panel(
+@@ -113,12 +120,316 @@ pub fn global_search_panel(
                          }),
                  )
                  .style(|s| s.width_full().padding(10.0)),
@@ -1256,11 +1284,14 @@ index 53fb793..cbdaa4f 100644
 +            focus.set(Focus::Panel(PanelKind::Search));
 +        })
 +        .style(move |s| {
++            let config = config.get();
 +            s.width_full()
 +                .padding(5.0)
 +                .border(1.0)
 +                .border_radius(6.0)
-+                .border_color(config.get().color(LapceColor::LAPCE_BORDER))
++                .border_color(config.color(LapceColor::LAPCE_BORDER))
++                .background(config.color(LapceColor::PANEL_CURRENT_BACKGROUND))
++                .color(config.color(LapceColor::EDITOR_FOREGROUND))
 +        });
 +    let replacement_input_id = replacement_input.view_id();
 +
@@ -1315,12 +1346,14 @@ index 53fb793..cbdaa4f 100644
 +                        .children((
 +                            workspace_replace_action_button(
 +                                "Preview changes",
++                                false,
 +                                move || applied.get().is_some(),
 +                                move || preview_action.preview_workspace_replace(),
 +                                config,
 +                            ),
 +                            workspace_replace_action_button(
 +                                "Apply preview",
++                                true,
 +                                move || {
 +                                    applied.get().is_some()
 +                                        || preview.get().is_none_or(|plan| {
@@ -1332,6 +1365,7 @@ index 53fb793..cbdaa4f 100644
 +                            ),
 +                            workspace_replace_action_button(
 +                                "Undo last replace",
++                                false,
 +                                move || applied.get().is_none(),
 +                                move || undo_action.undo_workspace_replace(),
 +                                config,
@@ -1448,6 +1482,7 @@ index 53fb793..cbdaa4f 100644
 +
 +fn workspace_replace_action_button(
 +    text: &'static str,
++    is_primary: bool,
 +    is_disabled: impl Fn() -> bool + Copy + 'static,
 +    on_click: impl Fn() + 'static,
 +    config: ReadSignal<Arc<LapceConfig>>,
@@ -1460,13 +1495,49 @@ index 53fb793..cbdaa4f 100644
 +        })
 +        .style(move |s| navigable(s, &config.get()))
 +        .style(move |s| s.set_disabled(is_disabled()))
-+        .style(move |s| workspace_replace_button_style(s, config))
++        .style(move |s| workspace_replace_button_style(s, is_primary, config))
 +}
 +
 +fn workspace_replace_button_style(
 +    style: Style,
++    is_primary: bool,
 +    config: ReadSignal<Arc<LapceConfig>>,
 +) -> Style {
++    let config = config.get();
++    let base_bg = if is_primary {
++        config.color(LapceColor::LAPCE_BUTTON_PRIMARY_BACKGROUND)
++    } else {
++        config.color(LapceColor::PANEL_CURRENT_BACKGROUND)
++    };
++    let is_strike =
++        is_primary && base_bg == floem::peniko::Color::from_rgb8(0xF9, 0x73, 0x16);
++    let hover_bg = if is_strike {
++        floem::peniko::Color::from_rgb8(0xFB, 0x92, 0x3C)
++    } else if is_primary {
++        base_bg.multiply_alpha(0.88)
++    } else {
++        config.color(LapceColor::PANEL_HOVERED_BACKGROUND)
++    };
++    let active_bg = if is_strike {
++        floem::peniko::Color::from_rgb8(0xEA, 0x58, 0x0C)
++    } else if is_primary {
++        base_bg.multiply_alpha(0.75)
++    } else {
++        config.color(LapceColor::PANEL_HOVERED_ACTIVE_BACKGROUND)
++    };
++    let fg = if is_primary {
++        config.color(LapceColor::LAPCE_BUTTON_PRIMARY_FOREGROUND)
++    } else {
++        config.color(LapceColor::EDITOR_FOREGROUND)
++    };
++    let border = if is_primary {
++        base_bg
++    } else {
++        config.color(LapceColor::LAPCE_BORDER)
++    };
++    let disabled_bg = config.color(LapceColor::PANEL_CURRENT_BACKGROUND);
++    let disabled_border = config.color(LapceColor::LAPCE_BORDER);
++    let disabled_fg = config.color(LapceColor::EDITOR_DIM);
 +    style
 +        .min_width(108.0)
 +        .flex_grow(1.0f32)
@@ -1474,14 +1545,16 @@ index 53fb793..cbdaa4f 100644
 +        .padding(7.0)
 +        .border(1.0)
 +        .border_radius(6.0)
-+        .border_color(config.get().color(LapceColor::LAPCE_BORDER))
-+        .color(config.get().color(LapceColor::EDITOR_FOREGROUND))
-+        .hover(|s| {
-+            s.cursor(CursorStyle::Pointer)
-+                .background(config.get().color(LapceColor::PANEL_HOVERED_BACKGROUND))
-+        })
-+        .disabled(|s| {
-+            s.color(config.get().color(LapceColor::EDITOR_DIM))
++        .border_color(border)
++        .background(base_bg)
++        .color(fg)
++        .apply_if(is_primary, |s| s.font_bold())
++        .hover(move |s| s.cursor(CursorStyle::Pointer).background(hover_bg))
++        .active(move |s| s.background(active_bg))
++        .disabled(move |s| {
++            s.background(disabled_bg)
++                .border_color(disabled_border)
++                .color(disabled_fg)
 +                .cursor(CursorStyle::Default)
 +        })
 +}
@@ -1489,7 +1562,7 @@ index 53fb793..cbdaa4f 100644
  fn search_result(
      workspace: Arc<LapceWorkspace>,
      global_search_data: GlobalSearchData,
-@@ -313,11 +579,12 @@ fn search_result(
+@@ -313,11 +624,12 @@ fn search_result(
                                                      location: EditorLocation {
                                                          path: path.clone(),
                                                          position: Some(
@@ -1503,13 +1576,40 @@ index 53fb793..cbdaa4f 100644
                                                              ),
                                                          ),
                                                          scroll_offset: None,
-@@ -343,5 +610,5 @@ fn search_result(
+@@ -343,5 +655,5 @@ fn search_result(
              })
              .style(|s| s.absolute().size_full())
          })
 -        .style(|s| s.size_full())
 +        .style(|s| s.width_full().flex_grow(1.0f32).min_height(0.0))
  }
+diff --git a/lapce-app/src/panel/terminal_view.rs b/lapce-app/src/panel/terminal_view.rs
+index 6446700..225d457 100644
+--- a/lapce-app/src/panel/terminal_view.rs
++++ b/lapce-app/src/panel/terminal_view.rs
+@@ -362,14 +362,14 @@ fn terminal_tab_split(
+                         .style(|s| s.size_full())
+                 })
+                 .style(move |s| {
+-                    s.size_full().padding_horiz(10.0).apply_if(
+-                        index.get() > 0,
+-                        |s| {
+-                            s.border_left(1.0).border_color(
+-                                config.get().color(LapceColor::LAPCE_BORDER),
+-                            )
+-                        },
+-                    )
++                    let config = config.get();
++                    s.size_full()
++                        .padding_horiz(10.0)
++                        .background(config.color(LapceColor::TERMINAL_BACKGROUND))
++                        .apply_if(index.get() > 0, |s| {
++                            s.border_left(1.0)
++                                .border_color(config.color(LapceColor::LAPCE_BORDER))
++                        })
+                 })
+         },
+     )
 diff --git a/lapce-app/src/plugin.rs b/lapce-app/src/plugin.rs
 index 0c351c3..66ac88b 100644
 --- a/lapce-app/src/plugin.rs
@@ -1720,7 +1820,7 @@ index 84c7331..4450f2d 100644
              unreachable!("Couldn't obtain current process parent path");
          }
 diff --git a/lapce-proxy/src/buffer.rs b/lapce-proxy/src/buffer.rs
-index 2cd3ba5..aa287e1 100644
+index 2cd3ba5..1ce9722 100644
 --- a/lapce-proxy/src/buffer.rs
 +++ b/lapce-proxy/src/buffer.rs
 @@ -56,16 +56,42 @@ pub fn new(id: BufferId, path: PathBuf) -> Buffer {
@@ -1796,7 +1896,28 @@ index 2cd3ba5..aa287e1 100644
      pub fn update(
          &mut self,
          delta: &RopeDelta,
-@@ -938,3 +983,140 @@ fn a_kept_copy_goes_after_its_folder_is_renamed() {
+@@ -600,8 +645,9 @@ fn a_check_refuses_what_the_save_would() {
+     fn a_large_file_is_asked_about_only_once_it_has_changed() {
+         let folder = tempfile::tempdir().unwrap();
+         let path = folder.path().join("a.txt");
+-        let file = std::fs::File::create(&path).unwrap();
+-        file.set_len(17 * 1024 * 1024).unwrap();
++        // Write valid UTF-8 bytes so CodeStrike's NUL-byte read-only guard
++        // does not reject the synthetic large-file fixture.
++        std::fs::write(&path, vec![b'a'; 17 * 1024 * 1024]).unwrap();
+         let mut buffer = Buffer::new(BufferId::next(), path.clone());
+         assert!(matches!(buffer.text_from, DiskStamp::Large { .. }));
+         for _ in 0..2 {
+@@ -609,7 +655,7 @@ fn a_large_file_is_asked_about_only_once_it_has_changed() {
+             assert_eq!(save(&mut buffer, &Overwrite::Nothing), Saved::Written);
+             assert!(matches!(buffer.text_from, DiskStamp::Large { .. }));
+         }
+-        file.set_len(18 * 1024 * 1024).unwrap();
++        std::fs::write(&path, vec![b'a'; 18 * 1024 * 1024]).unwrap();
+         let theirs = disk::stamp(&path).unwrap();
+         let checked = buffer.check_save(&Overwrite::Nothing).unwrap();
+         assert_eq!(checked, Some(theirs.clone()));
+@@ -938,3 +984,140 @@ fn a_kept_copy_goes_after_its_folder_is_renamed() {
          assert_eq!(beside(&new), ["z.txt"]);
      }
  }
